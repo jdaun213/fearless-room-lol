@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FEARLESS ROOM — pro draft war room</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">FR</span>
+    <div>
+      <h1>FEARLESS ROOM</h1>
+      <p class="tagline">A draft war room that remembers every ban.</p>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="warroom">War Room</button>
+    <button class="tab" data-tab="scout">Scout Report</button>
+    <button class="tab" data-tab="lab">Draft Lab</button>
+    <button class="tab" data-tab="method">Method</button>
+  </nav>
+  <div class="dataset" id="datasetChip">loading data…</div>
+</header>
+
+<main>
+  <!-- ============================ WAR ROOM ============================ -->
+  <section class="panel active" id="tab-warroom">
+    <div class="controlbar">
+      <label class="field">Our team
+        <select id="ourTeam"></select>
+      </label>
+      <label class="field">Opponent
+        <select id="oppTeam"></select>
+      </label>
+      <div class="field">Side
+        <div class="segmented" id="sideToggle">
+          <button data-side="blue" class="on">Blue</button>
+          <button data-side="red">Red</button>
+        </div>
+      </div>
+      <div class="field">Series
+        <div class="segmented" id="formatToggle">
+          <button data-format="3" class="on">Bo3</button>
+          <button data-format="5">Bo5</button>
+        </div>
+      </div>
+      <button class="ghost" id="resetSeries">Reset series</button>
+      <button class="ghost" id="exportPlan">Export plan</button>
+    </div>
+
+    <div class="series-strip" id="seriesStrip"></div>
+    <div class="ledger" id="poolLedger"></div>
+
+    <div class="warroom-grid">
+      <div class="board-wrap">
+        <div class="board" id="draftBoard"></div>
+        <div class="pool-wrap">
+          <div class="pool-head">
+            <div class="segmented small" id="modeToggle">
+              <button data-mode="ban-us" class="on">Ban · us</button>
+              <button data-mode="ban-them">Ban · them</button>
+              <button data-mode="pick-us">Pick · us</button>
+              <button data-mode="pick-them">Pick · them</button>
+            </div>
+            <input id="champSearch" placeholder="Search champion…" autocomplete="off">
+            <div class="role-filter" id="roleFilter"></div>
+          </div>
+          <div class="pool" id="champPool"></div>
+          <div class="legend">
+            <span><i class="dot avail"></i> available</span>
+            <span><i class="dot locked"></i> locked by Fearless (picked earlier in this series)</span>
+            <span><i class="dot used"></i> already used in this game</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="prob-card">
+          <div class="prob-head">
+            <span>Draft win probability</span>
+            <span class="muted" id="probNote">team strength → draft</span>
+          </div>
+          <div class="prob-value" id="probValue">—</div>
+          <div class="prob-bar"><div class="prob-fill" id="probFill"></div></div>
+          <div class="prob-meta" id="probMeta"></div>
+          <div class="prob-components" id="probComponents"></div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-head">
+            <h3 id="recTitle">Recommendations</h3>
+            <span class="muted" id="recSub"></span>
+          </div>
+          <div class="rec-list" id="recList"></div>
+        </div>
+
+        <div class="summary-card">
+          <h3>Series sheet</h3>
+          <div id="seriesSummary" class="summary-body"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================ SCOUT ============================ -->
+  <section class="panel" id="tab-scout">
+    <div class="controlbar">
+      <label class="field">Opponent
+        <select id="scoutTeam"></select>
+      </label>
+      <label class="field">Compared with (optional)
+        <select id="scoutVs"><option value="">— none —</option></select>
+      </label>
+    </div>
+    <div id="scoutBody" class="scout-body"></div>
+  </section>
+
+  <!-- ============================ LAB ============================ -->
+  <section class="panel" id="tab-lab">
+    <div class="controlbar">
+      <label class="field">League
+        <select id="labLeague"><option value="">All leagues</option></select>
+      </label>
+      <label class="field">Role
+        <select id="labRole">
+          <option value="">All roles</option>
+          <option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option>
+        </select>
+      </label>
+      <label class="field">Search
+        <input id="labSearch" placeholder="champion…" autocomplete="off">
+      </label>
+      <span class="muted" id="labCount"></span>
+    </div>
+    <div class="table-wrap">
+      <table class="data" id="labTable">
+        <thead>
+          <tr>
+            <th data-sort="champion">Champion</th>
+            <th data-sort="contest_rate" class="num">Contest</th>
+            <th data-sort="ban_rate" class="num">Ban</th>
+            <th data-sort="pick_rate" class="num">Pick</th>
+            <th data-sort="win_rate" class="num">Win</th>
+            <th data-sort="flex" class="num">Flex</th>
+            <th>Roles</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================ METHOD ============================ -->
+  <section class="panel" id="tab-method">
+    <div id="methodBody" class="method-body"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>FEARLESS ROOM · built for the Cloud9 × JetBrains Sky's The Limit Hackathon 2026 · Category 2</span>
+  <span id="footMeta"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
