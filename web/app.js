@@ -119,7 +119,7 @@ function bindEvents() {
     if (b.dataset.tab === "scout") loadScout();
     if (b.dataset.tab === "lab") renderLab();
     if (b.dataset.tab === "science") loadScience();
-    if (b.dataset.tab === "method") renderMethod();
+    if (b.dataset.tab === "method") loadScience().then(renderMethod);
   }));
 
   $("#ourTeam").addEventListener("change", (e) => { state.our = e.target.value; resetSeries(); renderWarRoom(); });
@@ -664,10 +664,12 @@ function renderMethod() {
     </ul>
     <h3>Data audit</h3>
     <ul>
-      <li><b>Fearless compliance:</b> ${audit ? audit.fearless.same_team_champion_reuse : "—"} same-team champion
-          re-use events across ${audit ? audit.fearless.multi_game_series.toLocaleString() : "—"} multi-game series
-          (${audit ? audit.fearless.games_after_game1.toLocaleString() : "—"} games after game 1). Every pool number is
-          therefore computed on what a team can still pick, not on raw pick counts.</li>
+      <li><b>Fearless compliance:</b> ${audit ? audit.fearless.same_team_champion_reuse : "—"} same-team and
+          ${audit ? audit.fearless.cross_team_champion_reuse : "—"} cross-team re-use events across
+          ${audit ? audit.fearless.multi_game_series.toLocaleString() : "—"} multi-game series
+          (${audit ? audit.fearless.games_after_game1.toLocaleString() : "—"} games after game 1). The lock is
+          <b>global</b> — a champion picked by either team is gone for both — so every pool number is computed on
+          what a team can still pick.</li>
       <li><b>Completeness:</b> ${audit ? audit.bans_per_game_zero : "—"} games carry no ban rows and
           ${audit ? audit.missing_patch : "—"} carry no patch tag in the source; both are flagged rather than imputed.</li>
       <li><b>Blue side = Team1.</b> Checked against the Leaguepedia scoreboard markup: the team in the
@@ -699,8 +701,8 @@ function renderMethod() {
           objective and gold totals per game.</li>
       <li>Champion values are patch-sensitive: a 26.10 pool is weaker evidence for a 26.20 match.</li>
       <li>Player-level pools depend on public scoreboard coverage, which is thinner for some regions.</li>
-      <li>Fearless lock is modelled as per-team champion use across games 1–5 of one series, which the audit
-          confirms is how the 2026 season was played.</li>
+      <li>Fearless lock is global: a champion picked by either team is unavailable to both for the rest of the
+          series. The audit (0 same-team, 0 cross-team re-use across 868 series) is how the 2026 season was played.</li>
     </ul>
     <h3>Built with</h3>
     <p>Python 3 standard library for the server and the app pipeline (numpy for model fitting, matplotlib for
