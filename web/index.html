@@ -19,6 +19,7 @@
     <button class="tab active" data-tab="warroom">War Room</button>
     <button class="tab" data-tab="scout">Scout Report</button>
     <button class="tab" data-tab="lab">Draft Lab</button>
+    <button class="tab" data-tab="science">Draft Science</button>
     <button class="tab" data-tab="method">Method</button>
   </nav>
   <div class="dataset" id="datasetChip">loading data…</div>
@@ -70,7 +71,7 @@
           <div class="pool" id="champPool"></div>
           <div class="legend">
             <span><i class="dot avail"></i> available</span>
-            <span><i class="dot locked"></i> locked by Fearless (picked earlier in this series)</span>
+            <span><i class="dot locked"></i> locked by Fearless — picked earlier in this series by either team</span>
             <span><i class="dot used"></i> already used in this game</span>
           </div>
         </div>
@@ -149,6 +150,26 @@
         </thead>
         <tbody></tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- ============================ SCIENCE ============================ -->
+  <section class="panel" id="tab-science">
+    <div class="science-intro">
+      <div>
+        <h2>Draft Science</h2>
+        <p class="muted">What 2,466 pro games actually say about team strength, side and the draft.
+          Every number here is recomputed from the shipped data by <code>scripts/train_model_v2.py</code>;
+          nothing is typed in by hand.</p>
+      </div>
+      <div class="muted" id="scienceStamp"></div>
+    </div>
+    <div class="kpi-grid" id="scienceKpis"></div>
+    <div class="verdict" id="scienceVerdict"></div>
+    <div class="fig-grid" id="scienceFigs"></div>
+    <div class="science-lower">
+      <div class="card" id="scienceChamps"></div>
+      <div class="card" id="scienceRejected"></div>
     </div>
   </section>
 

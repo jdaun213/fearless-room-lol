@@ -1,0 +1,124 @@
+{
+ "protocol": "same 5 rolling-origin blocks as the shipped model; 1,390 scored games",
+ "baseline": "Elo only",
+ "tests": [
+  {
+   "auc": 0.6548,
+   "logloss": 0.6574,
+   "brier": 0.2312,
+   "n": 1390,
+   "experiment": "Elo only (shipped baseline)",
+   "lambda": 0.0,
+   "note": ""
+  },
+  {
+   "auc": 0.6562,
+   "logloss": 0.6583,
+   "brier": 0.2315,
+   "n": 1390,
+   "experiment": "Elo + draft, lambda=100",
+   "lambda": 100,
+   "note": ""
+  },
+  {
+   "auc": 0.6567,
+   "logloss": 0.6572,
+   "brier": 0.2311,
+   "n": 1390,
+   "experiment": "Elo + draft, lambda=200",
+   "lambda": 200,
+   "note": ""
+  },
+  {
+   "auc": 0.6565,
+   "logloss": 0.657,
+   "brier": 0.231,
+   "n": 1390,
+   "experiment": "Elo + draft, lambda=300",
+   "lambda": 300,
+   "note": ""
+  },
+  {
+   "auc": 0.6556,
+   "logloss": 0.657,
+   "brier": 0.231,
+   "n": 1390,
+   "experiment": "Elo + draft, lambda=1000",
+   "lambda": 1000,
+   "note": ""
+  },
+  {
+   "auc": 0.6567,
+   "logloss": 0.6572,
+   "brier": 0.2311,
+   "n": 1390,
+   "experiment": "Elo + draft, lambda=200 (shipped)",
+   "lambda": 200.0,
+   "note": "the penalty the inner CV picks"
+  },
+  {
+   "auc": 0.6552,
+   "logloss": 0.6568,
+   "brier": 0.2311,
+   "n": 1390,
+   "experiment": "mov rating + draft",
+   "lambda": 200.0,
+   "note": ""
+  },
+  {
+   "auc": 0.6471,
+   "logloss": 0.6588,
+   "brier": 0.2325,
+   "n": 1390,
+   "experiment": "player rating + draft",
+   "lambda": 200.0,
+   "note": ""
+  },
+  {
+   "auc": 0.6555,
+   "logloss": 0.6559,
+   "brier": 0.2309,
+   "n": 1390,
+   "experiment": "blend rating + draft",
+   "lambda": 200.0,
+   "note": ""
+  },
+  {
+   "auc": 0.6565,
+   "logloss": 0.6569,
+   "brier": 0.231,
+   "n": 1390,
+   "experiment": "Elo + draft + form/rest/patch exposure",
+   "lambda": 200.0,
+   "note": ""
+  },
+  {
+   "auc": 0.6427,
+   "logloss": 0.675,
+   "brier": 0.2383,
+   "n": 1390,
+   "experiment": "Elo + draft + team fixed effects, lambda=10",
+   "lambda": 10,
+   "note": ""
+  },
+  {
+   "auc": 0.6555,
+   "logloss": 0.6586,
+   "brier": 0.2317,
+   "n": 1390,
+   "experiment": "Elo + draft + team fixed effects, lambda=100",
+   "lambda": 100,
+   "note": ""
+  },
+  {
+   "auc": 0.6544,
+   "logloss": 0.6576,
+   "brier": 0.2313,
+   "n": 1390,
+   "experiment": "Elo + team fixed effects, lambda=100",
+   "lambda": 100.0,
+   "note": ""
+  }
+ ],
+ "verdict": "the draft block is worth +0.0017 AUC at best and never improves log loss beyond noise; richer ratings (margin of victory, player-level, blended) and team fixed effects do not beat the plain point-in-time Elo either. The shipped model keeps the simplest form that survives the protocol."
+}

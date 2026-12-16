@@ -10,10 +10,12 @@ Pure standard library. Outputs (data/artifacts/):
 
 Design notes
 ------------
-* Fearless Draft: a champion picked by a team in game 1 of a series cannot be
-  picked again by that team in games 2-5. Every rate here is computed the way a
-  coach would use it: "how often does this team get champion X *when it is still
-  available*".
+* Fearless Draft is GLOBAL in 2026: a champion picked in an earlier game of the
+  series is unavailable to BOTH teams for the rest of it (LoL Esports, 2025-03-16
+  "unavailable for both teams"; Riot Competitive Operations 2026). The data agrees:
+  0 re-use events across 868 multi-game series, whether same-team or cross-team.
+  Every rate here is computed the way a coach would use it: "how often does this
+  team get champion X *when it is still available*".
 * Rates are shrunk toward the league baseline (empirical Bayes) so a 1-of-2
   sample does not outrank a 12-of-20 sample.
 * All "against this opponent" numbers are computed from the opponent's own games,
@@ -224,7 +226,7 @@ def main() -> None:
             by_series[g["series_id"]].append(g)
         per_game = collections.defaultdict(lambda: {"games": 0, "unique": collections.Counter(), "wins": 0})
         for sid, gs in by_series.items():
-            seen = set()
+            seen = set()          # global Fearless lock: either team's earlier picks
             for g in sorted(gs, key=lambda x: x["game_no"]):
                 gn = g["game_no"]
                 mine = [p["champion"] for p in picks_by_game[g["game_id"]] if p["team"] == team]
@@ -233,7 +235,8 @@ def main() -> None:
                 for c in mine:
                     if c not in seen:
                         per_game[gn]["unique"][c] += 1
-                        seen.add(c)
+                for p in picks_by_game[g["game_id"]]:
+                    seen.add(p["champion"])
         fearless = [
             {"game_no": gn, "games": v["games"],
              "win_rate": round(v["wins"] / v["games"], 3) if v["games"] else None,
@@ -382,20 +385,26 @@ def fearless_audit(games: list[dict], picks_by_game: dict) -> dict:
     for g in games:
         by_series[g["series_id"]].append(g)
     multi = {k: v for k, v in by_series.items() if len(v) > 1}
-    reuse_events = 0
+    same_reuse = 0
+    cross_reuse = 0
     later_games = 0
     for gs in multi.values():
-        seen = collections.defaultdict(set)
+        seen: dict[str, str] = {}          # champion -> team that took it
         for g in sorted(gs, key=lambda x: x["game_no"]):
             for p in picks_by_game[g["game_id"]]:
-                if p["champion"] in seen[p["team"]]:
-                    reuse_events += 1
-                seen[p["team"]].add(p["champion"])
+                if p["champion"] in seen:
+                    if seen[p["champion"]] == p["team"]:
+                        same_reuse += 1
+                    else:
+                        cross_reuse += 1
+                seen[p["champion"]] = p["team"]
             if g["game_no"] > 1:
                 later_games += 1
-    return {"multi_game_series": len(multi), "games_after_game1": later_games,
-            "same_team_champion_reuse_events": reuse_events,
-            "compliant": reuse_events == 0}
+    return {"rule": "global (either team's earlier pick is locked for both)",
+            "multi_game_series": len(multi), "games_after_game1": later_games,
+            "same_team_champion_reuse_events": same_reuse,
+            "cross_team_champion_reuse_events": cross_reuse,
+            "compliant": same_reuse == 0 and cross_reuse == 0}
 
 
 if __name__ == "__main__":

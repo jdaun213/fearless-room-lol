@@ -49,3 +49,33 @@ the app looked wrong, the fix was always in the pipeline — never in the templa
 It did not invent matches, opponents or pool sizes. The 2,466 games, 1,015 series and
 868 multi-game Fearless series are countable in `data/draft.sqlite`, and the audit that
 proves zero champion re-use is a query, not a claim.
+
+---
+
+## Second pass: when the agent had to argue against its own build
+
+The first submission-ready build reported a holdout AUC of 0.766. Before shipping, the
+agent was asked to re-derive every number from scratch. It found two things the first pass
+had gotten wrong, and both were *product* bugs, not typos:
+
+1. **The Elo feature leaked.** `train_model.py` computed one end-of-season rating table and
+   used it for every row, so a January game was "predicted" with a November rating. The
+   honest number, same folds and same design, is 0.656 (AUC) — the audit is in the app's
+   *Draft Science* tab, side by side with the old one.
+2. **Fearless was implemented backwards.** The build treated the lock as per team; Riot's
+   wording and the data (0 cross-team re-use across 868 series) both say it is global. That
+   changed the war-room ledger, the recommendation engine and every pool statistic.
+
+What the agent did with the rest of the pass is the part worth copying: it wrote a
+point-in-time feature pipeline, rebuilt the model per champion *and* role, put the
+evaluation on five rolling-origin blocks with a series-clustered bootstrap, and then wrote
+`ablations_v2.py` — a ledger of eight alternative models (margin-of-victory Elo, player-level
+Elo, blended ratings, team fixed effects, form/rest/patch features…) that were tried and
+rejected. The shipped model is the simplest one that survives the protocol. The conclusion
+it had to report — *the draft adds about +0.001 AUC over team strength* — is less exciting
+than the number it replaced, and it is the one in the UI.
+
+Rules the agent worked under, now written into `.junie/guidelines.md` so the next pass
+inherits them: never score a game with a future rating; print intervals where the sample is
+thin; if a metric gets worse, report it; and when the data contradicts the product story,
+change the product.

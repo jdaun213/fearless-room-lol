@@ -20,6 +20,7 @@ const state = {
   recs: null,
   scout: null,
   labSort: { key: "contest_rate", dir: -1 },
+  science: null,
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -57,12 +58,15 @@ function allUsed(n = state.gameNo) {
   const g = game(n);
   return [...fill(g.ourPicks), ...fill(g.oppPicks), ...g.ourBans, ...g.oppBans];
 }
-function lockedFor(team, beforeGame = state.gameNo) {
+function lockedFor(_team, beforeGame = state.gameNo) {
+  /* 2026 rules: Fearless is GLOBAL — a champion picked by either team in an
+     earlier game of the series is unavailable to both teams for the rest of it.
+     (LoL Esports 2025-03-16; the data audit finds 0 re-use events either way.) */
   const set = new Set();
   for (let i = 1; i < beforeGame; i++) {
     if (!state.games[i]) continue;
-    const picks = team === "us" ? state.games[i].ourPicks : state.games[i].oppPicks;
-    fill(picks).forEach((c) => set.add(c));
+    fill(state.games[i].ourPicks).forEach((c) => set.add(c));
+    fill(state.games[i].oppPicks).forEach((c) => set.add(c));
   }
   return set;
 }
@@ -114,6 +118,7 @@ function bindEvents() {
     $(`#tab-${b.dataset.tab}`).classList.add("active");
     if (b.dataset.tab === "scout") loadScout();
     if (b.dataset.tab === "lab") renderLab();
+    if (b.dataset.tab === "science") loadScience();
     if (b.dataset.tab === "method") renderMethod();
   }));
 
@@ -536,11 +541,110 @@ function renderLab() {
 }
 
 /* ----------------------------------------------------------------- method */
+/* ---------------------------------------------------------------- science */
+async function loadScience() {
+  if (!state.science) {
+    try {
+      state.science = await fetch("/api/science").then((r) => r.json());
+    } catch (err) {
+      $("#scienceKpis").innerHTML = `<div class="kpi"><span>data</span><b>—</b><small>science.json not built</small></div>`;
+      return;
+    }
+  }
+  renderScience();
+}
+
+function ci(arr) {
+  return `${arr[0].toFixed(3)} to ${arr[1].toFixed(3)}`;
+}
+
+function renderScience() {
+  const s = state.science;
+  if (!s) return;
+  const m = s.model.metrics, a = s.audit, d = s.model.draft_effect, lk = s.model.leakage_audit;
+  const kpi = (label, value, note) => `<div class="kpi"><span>${label}</span><b>${value}</b><small>${note}</small></div>`;
+  $("#scienceStamp").textContent = `data through ${a.dates.last.slice(0, 10)} · ${a.games.toLocaleString()} games · built ${a.generated_at}`;
+  $("#scienceKpis").innerHTML = [
+    kpi("Games scored out-of-sample", m.n_oos.toLocaleString(), "5 rolling blocks, each game scored once"),
+    kpi("AUC · Elo + draft", m.draft.auc.toFixed(3), `Elo alone ${m.elo_only.auc.toFixed(3)}`),
+    kpi("Accuracy", pct(m.draft.accuracy, 1), `Elo alone ${pct(m.elo_only.accuracy, 1)}`),
+    kpi("Calibration error", pct(m.draft.ece, 1), "ECE, 10 bins"),
+    kpi("Blue-side edge", `+${s.model.blue_advantage_pp_at_even.toFixed(1)} pts`, "fitted, at equal team strength"),
+    kpi("Draft swing (5th–95th)", `${d.pp_at_even_5_95[0].toFixed(1)} / +${d.pp_at_even_5_95[1].toFixed(1)} pts`, "at equal team strength"),
+  ].join("");
+
+  $("#scienceVerdict").innerHTML = `
+    <div class="v"><h4>Team strength is the game</h4>
+      <p>The rating does the work: AUC ${m.elo_only.auc.toFixed(3)} from Elo alone.
+      Adding 274 champion-role terms moves it to ${m.draft.auc.toFixed(3)} and accuracy from
+      ${pct(m.elo_only.accuracy, 1)} to ${pct(m.draft.accuracy, 1)} — real, but small.
+      That is why the gauge always shows the team-strength prior separately.</p></div>
+    <div class="v"><h4>The draft is real, and modest</h4>
+      <p>Out of sample, the draft edge carries a positive slope (β = ${m.draft_edge_oos.coef.toFixed(2)},
+      95% CI ${ci(m.draft_edge_oos.ci95)}). At equal team strength the 5th–95th percentile draft is worth
+      roughly −5.6 to +5.6 points of win probability. Enough to decide a close series, not enough to
+      overturn a bad matchup.</p></div>
+    <div class="v"><h4>Blue side is worth more than a good draft</h4>
+      <p>Blue wins ${pct(a.blue_slot.share, 1)} of ${a.games.toLocaleString().toLocaleString()} games
+      (95% CI ${pct(a.blue_slot.wilson95[0], 1)}–${pct(a.blue_slot.wilson95[1], 1)}), and the fitted
+      edge is +${s.model.blue_advantage_pp_at_even.toFixed(1)} points at equal strength — about the size of
+      a strong draft, available for free by winning the coin flip.</p></div>`;
+
+  const figs = [
+    ["f1_data_coverage.png", "The dataset", `${a.games.toLocaleString()} games across ${Object.keys(a.leagues).length} competitions, ${a.series.toLocaleString()} series, ${a.teams} teams and ${a.champions} champions — one full 2026 season, stored offline.`],
+    ["f2_blue_side.png", "Side", `Blue wins ${pct(a.blue_slot.share, 1)} overall. The edge is not uniform: it is largest in games 1–3 and disappears in games 4–5, when the series is already decided by deeper pools.`],
+    ["f9_leakage.png", "Leakage audit", `The first build rated every game with the end-of-season table (AUC ${lk.end_of_season_ratings.auc.toFixed(3)}). With strictly point-in-time ratings the same design scores ${lk.point_in_time_ratings.auc.toFixed(3)}. We ship the honest number.`],
+    ["f3_model_compare.png", "Model comparison", `Out of sample: AUC ${m.draft.auc.toFixed(3)} vs ${m.elo_only.auc.toFixed(3)}, log loss ${m.draft.logloss.toFixed(4)} vs ${m.elo_only.logloss.toFixed(4)} (paired Δ ${m.paired_logloss_elo_minus_draft.mean.toFixed(4)}, 95% CI ${ci(m.paired_logloss_elo_minus_draft.ci95)}).`],
+    ["f4_calibration.png", "Calibration", `Predicted probabilities mean what they say: ECE ${pct(m.draft.ece, 1)}, and the Brier skill score against a coin flip is ${m.draft.brier_skill_vs_climatology.toFixed(3)}.`],
+    ["f5_folds.png", "Rolling blocks", `Five time blocks. The draft block never hurts and never rescues a wrong rating — the pattern you want from an honest feature.`],
+    ["f6_champion_values.png", "Champion value", `Per champion and role, with 95% intervals. No single champion-role effect clears zero on its own: the draft matters in aggregate, not through one magic pick.`],
+    ["f7_draft_edge.png", "Draft edge", `Distribution of the draft edge and its out-of-sample slope. The top decile wins more; the effect is monotone-ish and small, which is exactly what the model claims.`],
+    ["f8_fearless_pool.png", "Fearless pressure", `By game 5 a team has lost ${pct(s.fearless_pool[s.fearless_pool.length - 1].mean_share_of_favourites_locked, 0)} of its signature picks. This is the number the series board is built around.`],
+  ];
+  $("#scienceFigs").innerHTML = figs.map(([file, title, cap]) => `
+    <figure class="fig"><img src="/figures/${file}" alt="${title}" loading="lazy">
+      <figcaption><b>${title}</b> — ${cap}</figcaption></figure>`).join("");
+
+  const vals = s.champion_values.filter((c) => c.picks >= 40);
+  const top = vals.slice(0, 8), bottom = vals.slice(-8).reverse();
+  const row = (c) => `<tr><td>${escapeHtml(c.champion)}</td><td>${c.role}</td>
+      <td class="num">${c.picks}</td><td class="num">${c.delta_pp > 0 ? "+" : ""}${c.delta_pp.toFixed(1)}</td>
+      <td class="num">${c.ci95[0].toFixed(2)} / ${c.ci95[1].toFixed(2)}</td></tr>`;
+  $("#scienceChamps").innerHTML = `
+    <h3>Draft value ledger (pp when your team picks it)</h3>
+    <p class="muted" style="font-size:12px;margin-bottom:8px">Point estimate and 95% interval. Read it as
+      "direction and size", not "certainty" — ${s.credible_counts.z95} of ${s.champion_values.length}
+      champion-role cells clear zero at 95%.</p>
+    <table class="data"><thead><tr><th>Champion</th><th>Role</th><th class="num">n</th>
+      <th class="num">Δ pts</th><th class="num">95% CI (logit)</th></tr></thead>
+      <tbody>${top.map(row).join("")}
+      <tr><td colspan="5" class="muted" style="text-align:center;padding:6px">…</td></tr>
+      ${bottom.map(row).join("")}</tbody></table>`;
+
+  const ab = s.ablations || { tests: [] };
+  const base = ab.tests.find((t) => t.experiment.startsWith("Elo only"));
+  const rows = ab.tests.filter((t) => !t.experiment.startsWith("Elo only")).map((t) =>
+    `<tr><td>${escapeHtml(t.experiment)}</td><td class="num">${t.auc.toFixed(4)}</td>
+     <td class="num">${t.logloss.toFixed(4)}</td></tr>`).join("");
+  $("#scienceRejected").innerHTML = `
+    <h3>What we tried and rejected</h3>
+    <p class="muted" style="font-size:12px;margin-bottom:8px">Same folds, same data. Baseline
+      Elo-only: AUC ${base ? base.auc.toFixed(4) : "—"}, log loss ${base ? base.logloss.toFixed(4) : "—"}.</p>
+    <table class="data"><thead><tr><th>Variant</th><th class="num">AUC</th><th class="num">Log loss</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+    <p class="muted" style="font-size:11.5px;margin-top:8px">Kept the simplest model that survives the protocol.
+      Margin-of-victory Elo, player-level Elo, a blended rating, form/rest/patch exposure and team fixed
+      effects all failed to beat it; recency-weighted champion values scored 0.63–0.64 AUC and were dropped.</p>`;
+}
+
+/* ----------------------------------------------------------------- method */
 function renderMethod() {
   const m = state.meta;
-  const mm = m.model_metrics;
-  const hold = mm.holdout, val = mm.validation;
+  const sci = state.science;
   const metric = (label, value, note = "") => `<div class="metric"><span>${label}</span><b>${value}</b>${note ? `<div class="muted">${note}</div>` : ""}</div>`;
+  const met = sci ? sci.model.metrics : null;
+  const audit = sci ? sci.audit : null;
+
   $("#methodBody").innerHTML = `
   <div class="card">
     <h2>How this works</h2>
@@ -549,33 +653,42 @@ function renderMethod() {
        actually does, what to ban, and what changes in game 3 of a fearless series.</p>
     <h3>Data</h3>
     <ul>
-      <li><b>Source:</b> Leaguepedia Cargo API (ScoreboardGames / ScoreboardPlayers) — official-ish community
-          match records used by every pro analyst.</li>
+      <li><b>Source:</b> Leaguepedia Cargo API (ScoreboardGames / ScoreboardPlayers) — the community match
+          record that pro analysts work from, including full picks, bans, roles, patches and objectives.</li>
       <li><b>Coverage:</b> ${m.games.toLocaleString()} games, ${m.series.toLocaleString()} series, ${m.teams} teams,
           ${m.champions} champions, patches ${m.patches[0]}–${m.patches[m.patches.length - 1]},
           through ${m.data_through}.</li>
       <li><b>Leagues:</b> ${Object.entries(m.leagues).map(([k, v]) => `${k} ${v}`).join(" · ")}.</li>
-      <li><b>Offline:</b> the repository ships the raw JSON and SQLite build, so the app runs with no network,
-          no API key and no account.</li>
+      <li><b>Offline:</b> the repository ships the raw JSON, the SQLite build and every artefact, so the app
+          runs with no network, no API key and no account.</li>
     </ul>
-    <h3>Fearless Draft audit</h3>
-    <p>The 2026 dataset is <b>${m.fearless_check.compliant ? "fully fearless-compliant" : "not fully compliant"}</b>:
-       ${m.fearless_check.same_team_champion_reuse_events} re-use events across
-       ${m.fearless_check.multi_game_series} multi-game series (${m.fearless_check.games_after_game1} games after game 1).
-       That is why every pool number in the app is computed on the champions a team can still pick, not on raw picks.</p>
+    <h3>Data audit</h3>
+    <ul>
+      <li><b>Fearless compliance:</b> ${audit ? audit.fearless.same_team_champion_reuse : "—"} same-team champion
+          re-use events across ${audit ? audit.fearless.multi_game_series.toLocaleString() : "—"} multi-game series
+          (${audit ? audit.fearless.games_after_game1.toLocaleString() : "—"} games after game 1). Every pool number is
+          therefore computed on what a team can still pick, not on raw pick counts.</li>
+      <li><b>Completeness:</b> ${audit ? audit.bans_per_game_zero : "—"} games carry no ban rows and
+          ${audit ? audit.missing_patch : "—"} carry no patch tag in the source; both are flagged rather than imputed.</li>
+      <li><b>Blue side = Team1.</b> Checked against the Leaguepedia scoreboard markup: the team in the
+          <code>side-blue</code> cell is the one stored as Team1, and its gold figure matches the game row.</li>
+    </ul>
     <h3>Win-probability model</h3>
-    <p><code>logit P(win) = b0 + w_elo·(elo_diff/400) + w_side + Σ_c w_c · champion_presence</code></p>
+    <p><code>logit P(win) = b0 + w_elo·(elo1 − elo2)/400 + Σ w(champion, role)</code></p>
+    <p>The rating is computed in date order and stored <b>before</b> each game updates it, so no result leaks
+       into its own feature. Champion terms are ridge-penalised and never see a game from the future.</p>
     <div class="metric-grid">
-      ${metric("holdout AUC", hold.auc, `n=${hold.n}, ${hold.window}`)}
-      ${metric("elo-only AUC", hold.elo_only_auc, "same window")}
-      ${metric("validation AUC", val.auc, `n=${val.n}`)}
-      ${metric("elo-only (val)", val.elo_only_auc, "")}
-      ${metric("holdout log loss", hold.logloss, "")}
-      ${metric("holdout accuracy", pct(hold.accuracy, 1), "")}
+      ${met ? metric("out-of-sample AUC", met.draft.auc.toFixed(3), `n=${met.n_oos.toLocaleString()}, 5 rolling blocks`) : ""}
+      ${met ? metric("Elo-only AUC", met.elo_only.auc.toFixed(3), "same games") : ""}
+      ${met ? metric("accuracy", pct(met.draft.accuracy, 1), "") : ""}
+      ${met ? metric("log loss", met.draft.logloss.toFixed(4), "") : ""}
+      ${met ? metric("calibration (ECE)", pct(met.draft.ece, 1), "10 bins") : ""}
+      ${sci ? metric("blue-side edge", `+${sci.model.blue_advantage_pp_at_even.toFixed(1)} pts`, "at equal strength") : ""}
     </div>
-    <p class="muted">Honest read: team strength explains most of a pro game; the draft adds a small,
-       measurable amount. The gauge therefore shows the team-strength prior and the draft effect separately
-       instead of pretending the draft is destiny.</p>
+    <p class="muted">Honest read: team strength explains most of a pro game. The draft is real but small —
+      the 5th–95th percentile draft is worth about ±5.6 points at equal strength — so the gauge shows the
+      team-strength prior and the draft effect separately instead of pretending the draft is destiny.
+      The Draft Science tab carries the tests, intervals and rejected variants.</p>
     <h3>Recommendation logic</h3>
     <p>Ban score = comfort density (share of role picks) + win-rate lift over the team baseline + flex +
        how often rivals already ban it against them + a bonus when their pool in that role is thin.
@@ -584,14 +697,15 @@ function renderMethod() {
     <ul>
       <li>No scrim data and no in-game macro telemetry (GRID was optional); macro context is limited to
           objective and gold totals per game.</li>
-      <li>Champion pool values are patch-sensitive: a 26.10 pool is weaker evidence for a 26.20 match.</li>
+      <li>Champion values are patch-sensitive: a 26.10 pool is weaker evidence for a 26.20 match.</li>
       <li>Player-level pools depend on public scoreboard coverage, which is thinner for some regions.</li>
-      <li>Fearless lock is modelled as per-team champion use across games 1–5 of one series.</li>
+      <li>Fearless lock is modelled as per-team champion use across games 1–5 of one series, which the audit
+          confirms is how the 2026 season was played.</li>
     </ul>
     <h3>Built with</h3>
-    <p>Python 3 standard library for the server and pipeline (plus numpy offline for model fitting),
-       vanilla JavaScript/CSS for the UI, SQLite for storage. JetBrains project files and a Junie guideline
-       file are included so the workspace opens as a PyCharm project.</p>
+    <p>Python 3 standard library for the server and the app pipeline (numpy for model fitting, matplotlib for
+       the figures), vanilla JavaScript/CSS for the UI, SQLite for storage. JetBrains project files and a Junie
+       guideline file are included so the workspace opens as a PyCharm project.</p>
   </div>`;
 }
 

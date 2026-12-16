@@ -1,0 +1,230 @@
+{
+ "generated_at": "2026-12-16 22:36",
+ "games": 2466,
+ "series": 1015,
+ "teams": 67,
+ "champions": 156,
+ "dates": {
+  "first": "2026-01-14 08:13:00",
+  "last": "2026-11-14 23:18:00"
+ },
+ "leagues": {
+  "LCK": 502,
+  "LPL": 675,
+  "LCP": 219,
+  "LEC": 283,
+  "CBLOL": 196,
+  "LCS": 192,
+  "Asia Masters": 120,
+  "MSI": 71,
+  "KeSPA": 61,
+  "Demacia Cup": 71,
+  "Worlds": 76
+ },
+ "patches": {
+  "": 124,
+  "26.01": 184,
+  "26.02": 237,
+  "26.03": 143,
+  "26.04": 36,
+  "26.06": 49,
+  "26.07": 204,
+  "26.08": 180,
+  "26.09": 187,
+  "26.10": 138,
+  "26.11": 20,
+  "26.13": 71,
+  "26.14": 177,
+  "26.15": 255,
+  "26.16": 220,
+  "26.17": 94,
+  "26.18": 71,
+  "26.20": 76
+ },
+ "duplicates": [],
+ "game_no_distribution": {
+  "1": 1014,
+  "2": 869,
+  "3": 446,
+  "4": 95,
+  "5": 42
+ },
+ "game1_games": 1014,
+ "missing_patch": 124,
+ "missing_date": 0,
+ "missing_role": 0,
+ "picks": 24660,
+ "bans": 23455,
+ "bans_per_game_short": 125,
+ "bans_per_game_zero": 120,
+ "picks_missing_side": 0,
+ "role_fill": {
+  "Top": 4932,
+  "Jungle": 4932,
+  "Mid": 4932,
+  "Bot": 4932,
+  "Support": 4932
+ },
+ "days_covered": 304,
+ "blue_slot": {
+  "wins": 1350,
+  "n": 2466,
+  "share": 0.5474,
+  "wilson95": [
+   0.5277,
+   0.567
+  ]
+ },
+ "fearless": {
+  "rule": "global — either team's earlier pick is locked for both",
+  "series": 1015,
+  "multi_game_series": 868,
+  "games_after_game1": 1451,
+  "same_team_champion_reuse": 0,
+  "cross_team_champion_reuse": 0,
+  "reuse_examples": []
+ },
+ "cross_region": {
+  "international_games": 135,
+  "offsets_final": {
+   "CBLOL": -3.0,
+   "LCK": 76.6,
+   "LCP": -138.0,
+   "LCS": 27.2,
+   "LEC": -15.2,
+   "LPL": 52.5
+  },
+  "offsets_monthly": [
+   {
+    "month": "2026-01",
+    "n_intl": 0,
+    "offsets": {}
+   },
+   {
+    "month": "2026-02",
+    "n_intl": 0,
+    "offsets": {}
+   },
+   {
+    "month": "2026-03",
+    "n_intl": 0,
+    "offsets": {}
+   },
+   {
+    "month": "2026-04",
+    "n_intl": 0,
+    "offsets": {}
+   },
+   {
+    "month": "2026-05",
+    "n_intl": 0,
+    "offsets": {}
+   },
+   {
+    "month": "2026-06",
+    "n_intl": 0,
+    "offsets": {}
+   },
+   {
+    "month": "2026-07",
+    "n_intl": 15,
+    "offsets": {
+     "LCK": -3.9,
+     "LCP": -8.6,
+     "LCS": 16.8,
+     "LEC": -4.3
+    }
+   },
+   {
+    "month": "2026-08",
+    "n_intl": 71,
+    "offsets": {
+     "CBLOL": -31.8,
+     "LCK": 17.2,
+     "LCP": -51.2,
+     "LCS": 47.7,
+     "LEC": 15.3,
+     "LPL": 2.9
+    }
+   },
+   {
+    "month": "2026-09",
+    "n_intl": 71,
+    "offsets": {
+     "CBLOL": -31.8,
+     "LCK": 17.2,
+     "LCP": -51.2,
+     "LCS": 47.7,
+     "LEC": 15.3,
+     "LPL": 2.9
+    }
+   },
+   {
+    "month": "2026-10",
+    "n_intl": 71,
+    "offsets": {
+     "CBLOL": -31.8,
+     "LCK": 17.2,
+     "LCP": -51.2,
+     "LCS": 47.7,
+     "LEC": 15.3,
+     "LPL": 2.9
+    }
+   },
+   {
+    "month": "2026-11",
+    "n_intl": 114,
+    "offsets": {
+     "CBLOL": -15.4,
+     "LCK": 115.0,
+     "LCP": -180.9,
+     "LCS": 48.0,
+     "LEC": -14.1,
+     "LPL": 47.4
+    }
+   }
+  ]
+ },
+ "elo_final_top10": [
+  [
+   1756,
+   "Bilibili Gaming"
+  ],
+  [
+   1749,
+   "Gen.G"
+  ],
+  [
+   1666,
+   "LYON (2024 American Team)"
+  ],
+  [
+   1644,
+   "Karmine Corp"
+  ],
+  [
+   1634,
+   "Team Secret Whales"
+  ],
+  [
+   1620,
+   "LOUD"
+  ],
+  [
+   1619,
+   "T1"
+  ],
+  [
+   1609,
+   "Cloud9"
+  ],
+  [
+   1608,
+   "Hanwha Life Esports"
+  ],
+  [
+   1603,
+   "Invictus Gaming"
+  ]
+ ]
+}

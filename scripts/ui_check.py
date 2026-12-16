@@ -73,6 +73,19 @@ def main() -> int:
             print("lab rows:", page.eval_on_selector_all("#labTable tbody tr", "e => e.length"))
             page.screenshot(path=os.path.join(SHOTS, "04-lab.png"))
 
+            # science tab
+            page.click('#tabs button[data-tab="science"]')
+            page.wait_for_timeout(1600)
+            kpis = page.eval_on_selector_all("#scienceKpis .kpi", "e => e.length")
+            figs = page.eval_on_selector_all("#scienceFigs figure", "e => e.length")
+            imgs_ok = page.eval_on_selector_all("#scienceFigs img",
+                                                "els => els.filter(i => i.naturalWidth > 0).length")
+            champs = page.eval_on_selector_all("#scienceChamps tbody tr", "e => e.length")
+            print("science kpis:", kpis, "figures:", figs, "images loaded:", imgs_ok,
+                  "champion rows:", champs)
+            assert kpis >= 6 and figs >= 9 and imgs_ok >= 9, "science tab incomplete"
+            page.screenshot(path=os.path.join(SHOTS, "06-science.png"), full_page=True)
+
             # method tab
             page.click('#tabs button[data-tab="method"]')
             page.wait_for_timeout(400)

@@ -27,7 +27,7 @@ VO = os.path.join(DEMO, "vo")
 PORT = 8772
 W, H = 1600, 900
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
-PAD = 0.3
+PAD = 0.18
 
 
 def wait_server(url: str, timeout: float = 25.0) -> None:
@@ -126,11 +126,14 @@ def act_lab(page):
     page.wait_for_timeout(700)
 
 
-def act_method(page):
-    page.click('#tabs button[data-tab="method"]')
-    page.wait_for_timeout(600)
-    page.locator(".metric-grid").first.scroll_into_view_if_needed()
-    page.wait_for_timeout(600)
+def act_science(page):
+    page.click('#tabs button[data-tab="science"]')
+    page.wait_for_selector("#scienceKpis .kpi", timeout=15000)
+    page.wait_for_timeout(900)
+    page.evaluate("window.scrollBy(0, 430)")
+    page.wait_for_timeout(900)
+    page.evaluate("window.scrollBy(0, 380)")
+    page.wait_for_timeout(700)
 
 
 def act_close(page):
@@ -159,8 +162,8 @@ SCENES = [
      "Back in the war room, choose your side and series length. Ban mode proposes the highest value denials, "
      "and each suggestion explains itself.", act_ban_mode),
     ("bans", "Every ban carries its evidence",
-     "Two clicks, two bans. Every suggestion prints the share, the win rate lift and the respect rivals already "
-     "show that champion, and the list re-ranks the moment the board changes.", act_bans),
+     "Two clicks, two bans. Every suggestion prints the share and the win-rate lift, and the list re-ranks the "
+     "moment the board changes.", act_bans),
     ("picks", "Our best available picks, not just the meta",
      "Switch to pick mode and the recommendations switch with it: our own pool, champions we win with that are "
      "still on the board, weighted by how contested they are.", act_pick_mode),
@@ -168,17 +171,17 @@ SCENES = [
      "The board fills in by role, the series sheet updates, and the whole plan exports as CSV and JSON.",
      act_picks),
     ("game2", "Game 2: the pool starts disappearing",
-     "Now game two. Every champion these teams picked is locked by the fearless rule, greyed out of the pool "
-     "and counted in the ledger, so you can watch the series shrink.", act_game2),
+     "Now game two. In 2026 fearless is global: every champion either team picked is locked for both, greyed "
+     "out of the pool and counted in the ledger, so you can watch the series shrink.", act_game2),
     ("game3", "Game 3: which role runs out first",
      "By game three the ledger answers the question coaches actually ask: which role runs out of champions first.",
      act_game3),
     ("lab", "Draft Lab — the meta, sortable",
      "Draft Lab keeps the whole meta table: contest, ban, pick, win rate and flex, across every league in the "
      "dataset.", act_lab),
-    ("method", "Method — data, audit, honest metrics",
-     "The method page is the receipt: zero champion reuses across eight hundred sixty-eight fearless series, and "
-     "a model scored on a holdout, not on its own training set.", act_method),
+    ("science", "Draft Science — the evidence tab",
+     "Draft Science is the receipt: zero champion reuses in either direction, a leakage audit, five rolling "
+     "blocks, calibration, and champion values with intervals. Team strength does most of the work.", act_science),
     ("close", "FEARLESS ROOM — offline, no API key, no account",
      "Fearless Room. Standard library Python, vanilla JavaScript, SQLite, and a PyCharm project you can open and run.",
      act_close),

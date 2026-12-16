@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-13 16:42",
+ "built_at": "2026-12-16 22:36",
  "data_through": "2026-11-14",
  "source": "Leaguepedia (lol.fandom.com) Cargo API — ScoreboardGames / ScoreboardPlayers",
  "games": 2466,
@@ -73,9 +73,11 @@
   "LPL/2026 Season/Split 3"
  ],
  "fearless_check": {
+  "rule": "global (either team's earlier pick is locked for both)",
   "multi_game_series": 868,
   "games_after_game1": 1451,
   "same_team_champion_reuse_events": 0,
+  "cross_team_champion_reuse_events": 0,
   "compliant": true
  },
  "cross_region_fit": {

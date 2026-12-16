@@ -70,6 +70,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/teams":
             self._json({"teams": DATA.team_list()})
             return
+        if path == "/api/science":
+            self._json(DATA.science)
+            return
         if path == "/api/champions":
             self._json(DATA.champ_doc)
             return

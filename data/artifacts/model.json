@@ -1,231 +1,1768 @@
 {
- "intercept": 0.0699,
- "elo_weight": 2.2218,
- "side_weight": 0.0699,
+ "version": 2,
+ "intercept": 0.1412,
+ "elo_weight": 2.1744,
+ "side_weight": 0.0,
+ "blue_advantage": 0.1412,
+ "blue_advantage_pp_at_even": 3.52,
  "champion_weights": {
-  "Aatrox": -0.0559,
-  "Ahri": 0.0416,
-  "Akali": -0.0081,
-  "Alistar": 0.0209,
-  "Ambessa": -0.0323,
-  "Amumu": -0.0,
-  "Anivia": -0.0691,
-  "Annie": 0.047,
-  "Aphelios": -0.015,
-  "Ashe": 0.1092,
-  "Aurelion Sol": -0.0048,
-  "Aurora": -0.0823,
-  "Azir": -0.0749,
-  "Bard": 0.0522,
-  "Bel'Veth": -0.0018,
-  "Blitzcrank": 0.0097,
-  "Brand": -0.0056,
-  "Braum": 0.0209,
-  "Caitlyn": 0.0032,
-  "Camille": -0.0098,
-  "Cassiopeia": 0.0712,
-  "Cho'Gath": -0.0085,
-  "Corki": -0.0728,
-  "Darius": -0.0017,
-  "Diana": 0.0009,
-  "Dr. Mundo": 0.0024,
-  "Draven": 0.0017,
-  "Ekko": -0.0059,
-  "Elise": 0.0047,
-  "Ezreal": 0.0047,
-  "Fiora": -0.0073,
-  "Fizz": -0.0014,
-  "Galio": -0.0032,
-  "Gangplank": -0.0096,
-  "Garen": 0.0044,
-  "Gnar": 0.0521,
-  "Gragas": 0.003,
-  "Graves": -0.0084,
-  "Gwen": -0.0001,
-  "Hecarim": -0.0068,
-  "Heimerdinger": -0.0045,
-  "Hwei": 0.0072,
-  "Illaoi": 0.0056,
-  "Irelia": 0.0052,
-  "Ivern": 0.0044,
-  "Janna": -0.0049,
-  "Jarvan IV": 0.0462,
-  "Jax": 0.0418,
-  "Jayce": -0.0882,
-  "Jhin": -0.0653,
-  "Jinx": 0.0029,
-  "K'Sante": -0.0643,
-  "Kai'Sa": 0.0116,
-  "Kalista": -0.0151,
-  "Karma": -0.0012,
-  "Kayn": 0.0021,
-  "Kennen": 0.0028,
-  "Kha'Zix": 0.0028,
-  "Kindred": -0.002,
-  "Kled": 0.0352,
-  "Kog'Maw": -0.0014,
-  "LeBlanc": -0.0099,
-  "Lee Sin": 0.0525,
-  "Leona": 0.0356,
-  "Lillia": 0.0034,
-  "Lissandra": 0.0029,
-  "Locke": 0.0031,
-  "Lucian": -0.0226,
-  "Lulu": -0.051,
-  "Lux": 0.0317,
-  "Malphite": 0.0063,
-  "Malzahar": -0.0011,
-  "Maokai": 0.0153,
-  "Mel": -0.0569,
-  "Milio": -0.0137,
-  "Miss Fortune": 0.0131,
-  "Mordekaiser": -0.0161,
-  "Morgana": -0.0037,
-  "Naafiri": -0.0278,
-  "Nami": 0.0029,
-  "Nasus": 0.0213,
-  "Nautilus": -0.0725,
-  "Neeko": 0.0382,
-  "Nidalee": 0.0252,
-  "Nocturne": -0.0111,
-  "Olaf": 0.0261,
-  "Orianna": 0.0806,
-  "Ornn": 0.0491,
-  "Pantheon": -0.0258,
-  "Poppy": 0.0309,
-  "Pyke": 0.0038,
-  "Qiyana": 0.0021,
-  "Quinn": 0.0023,
-  "Rakan": 0.0419,
-  "Rammus": -0.0051,
-  "Rek'Sai": 0.0092,
-  "Rell": -0.0593,
-  "Renata Glasc": -0.0393,
-  "Renekton": -0.0652,
-  "Riven": -0.0033,
-  "Rumble": 0.073,
-  "Ryze": -0.0019,
-  "Samira": 0.0066,
-  "Sejuani": -0.0212,
-  "Senna": 0.0219,
-  "Seraphine": 0.0191,
-  "Sett": 0.0035,
-  "Shen": 0.0379,
-  "Shyvana": -0.0127,
-  "Sion": -0.0292,
-  "Sivir": 0.0846,
-  "Skarner": 0.0239,
-  "Smolder": -0.0102,
-  "Sona": 0.001,
-  "Soraka": 0.0003,
-  "Swain": 0.0118,
-  "Sylas": 0.0073,
-  "Syndra": -0.0518,
-  "Tahm Kench": -0.0151,
-  "Taliyah": -0.0353,
-  "Talon": -0.0025,
-  "Taric": -0.0021,
-  "Thresh": -0.0059,
-  "Tristana": 0.007,
-  "Trundle": 0.0749,
-  "Tryndamere": 0.0009,
-  "Twisted Fate": 0.0331,
-  "Udyr": -0.0116,
-  "Urgot": 0.0013,
-  "Varus": 0.0108,
-  "Vayne": 0.0154,
-  "Veigar": 0.0017,
-  "Vel'Koz": 0.0071,
-  "Vex": -0.0005,
-  "Vi": 0.0568,
-  "Viego": -0.0159,
-  "Viktor": -0.0031,
-  "Vladimir": -0.0006,
-  "Volibear": 0.0104,
-  "Warwick": 0.005,
-  "Wukong": -0.0796,
-  "Xayah": 0.0473,
-  "Xerath": -0.0064,
-  "Xin Zhao": -0.0397,
-  "Yasuo": 0.0091,
-  "Yone": 0.0148,
-  "Yorick": 0.0043,
-  "Yunara": -0.034,
-  "Yuumi": -0.0095,
-  "Zaahen": 0.0069,
+  "Ashe": 0.1053,
+  "Cassiopeia": 0.0593,
+  "Sivir": 0.0623,
+  "Trundle": 0.0547,
+  "Ahri": 0.057,
+  "Orianna": 0.0548,
+  "Rumble": 0.0536,
+  "Lee Sin": 0.0487,
+  "Rakan": 0.0474,
+  "Vi": 0.0451,
+  "Ornn": 0.0413,
+  "Xayah": 0.0414,
+  "Gnar": 0.0398,
+  "Seraphine": 0.0384,
+  "Bard": 0.0371,
+  "Jarvan IV": 0.0354,
+  "Leona": 0.0322,
+  "Lux": 0.0292,
+  "Olaf": 0.0247,
+  "Annie": 0.026,
+  "Sylas": 0.0222,
+  "Twisted Fate": 0.02,
+  "Kled": 0.0233,
+  "Poppy": 0.0102,
+  "Skarner": 0.0209,
+  "Neeko": 0.0214,
+  "Alistar": 0.0193,
+  "Viktor": -0.0048,
+  "Jax": 0.0184,
+  "Zaahen": 0.0012,
+  "Varus": 0.0148,
+  "Yone": 0.0171,
+  "Caitlyn": 0.0166,
+  "Camille": -0.0049,
+  "Shen": 0.014,
+  "Braum": 0.0159,
+  "Yorick": 0.0138,
+  "Qiyana": 0.0137,
+  "Ezreal": 0.0135,
+  "Nidalee": 0.0117,
+  "Tristana": 0.0007,
+  "Nami": 0.0125,
+  "Gwen": 0.0113,
+  "Malphite": 0.0091,
+  "Irelia": 0.0056,
+  "Gragas": 0.0078,
+  "Yasuo": 0.0003,
+  "Maokai": 0.0083,
+  "Blitzcrank": 0.0079,
+  "Rek'Sai": 0.007,
+  "Volibear": 0.0068,
+  "Nasus": 0.0062,
+  "Locke": -0.0064,
+  "Akali": -0.0151,
+  "Vayne": 0.005,
+  "Samira": 0.005,
+  "Vel'Koz": 0.005,
+  "Kha'Zix": 0.0046,
+  "Sion": -0.0328,
+  "Swain": 0.004,
+  "Lissandra": 0.0042,
+  "Naafiri": -0.0133,
+  "Hwei": 0.0039,
+  "Illaoi": 0.0039,
+  "K'Sante": -0.0599,
+  "Cho'Gath": -0.0078,
+  "Sett": 0.0017,
+  "Garen": 0.0034,
   "Zac": 0.0034,
-  "Zed": -0.0014,
-  "Zeri": -0.0286,
-  "Ziggs": -0.0664,
-  "Zoe": -0.0099,
-  "Zyra": -0.005
+  "Kai'Sa": 0.0031,
+  "Wukong": -0.0634,
+  "Kog'Maw": 0.0026,
+  "Warwick": 0.001,
+  "Jayce": -0.0638,
+  "Aatrox": -0.0203,
+  "Senna": 0.0023,
+  "Veigar": 0.0024,
+  "Lillia": 0.0023,
+  "Kayn": 0.0022,
+  "Ivern": 0.0021,
+  "Urgot": 0.002,
+  "Draven": 0.0019,
+  "Galio": 0.0016,
+  "Quinn": 0.0019,
+  "Sejuani": -0.0222,
+  "Ziggs": -0.0349,
+  "Taliyah": -0.0301,
+  "Soraka": 0.0011,
+  "Miss Fortune": 0.001,
+  "Vex": 0.0008,
+  "Elise": 0.0006,
+  "Mel": -0.0252,
+  "LeBlanc": 0.0005,
+  "Amumu": 0.0004,
+  "Corki": -0.0582,
+  "Sona": 0.0002,
+  "Diana": -0.0004,
+  "Kalista": 0.0001,
+  "Zed": -0.0002,
+  "Kennen": 0.0,
+  "Vladimir": -0.0005,
+  "Kindred": -0.0002,
+  "Tryndamere": -0.0009,
+  "Smolder": -0.0023,
+  "Zyra": -0.0019,
+  "Brand": -0.0022,
+  "Darius": -0.0013,
+  "Talon": -0.0017,
+  "Bel'Veth": -0.0018,
+  "Fizz": -0.0018,
+  "Xerath": -0.0026,
+  "Anivia": -0.0276,
+  "Riven": -0.0019,
+  "Shyvana": -0.008,
+  "Aurelion Sol": -0.0023,
+  "Morgana": -0.0024,
+  "Renekton": -0.042,
+  "Rammus": -0.0027,
+  "Taric": -0.0026,
+  "Zeri": -0.0175,
+  "Ambessa": -0.026,
+  "Dr. Mundo": -0.0036,
+  "Malzahar": -0.003,
+  "Nautilus": -0.0896,
+  "Pyke": -0.0035,
+  "Zoe": -0.0037,
+  "Heimerdinger": -0.0038,
+  "Janna": -0.0039,
+  "Ryze": -0.0063,
+  "Jinx": -0.0052,
+  "Hecarim": -0.0054,
+  "Graves": -0.0056,
+  "Fiora": -0.0063,
+  "Udyr": -0.0063,
+  "Gangplank": -0.0065,
+  "Ekko": -0.0066,
+  "Yuumi": -0.0066,
+  "Thresh": -0.0073,
+  "Syndra": -0.0093,
+  "Pantheon": -0.0105,
+  "Tahm Kench": -0.0111,
+  "Mordekaiser": -0.0121,
+  "Viego": -0.0141,
+  "Nocturne": -0.0157,
+  "Aphelios": -0.0158,
+  "Renata Glasc": -0.0169,
+  "Aurora": -0.0479,
+  "Milio": -0.022,
+  "Karma": -0.0232,
+  "Lulu": -0.0255,
+  "Yunara": -0.0273,
+  "Lucian": -0.0338,
+  "Xin Zhao": -0.0433,
+  "Rell": -0.0499,
+  "Jhin": -0.057,
+  "Azir": -0.0641
  },
- "champion_weights_note": "logit shift when the champion is on team1's side; sign flips for team2",
- "fit": {
-  "games": 2466,
-  "l2_champion": 150.0,
-  "features": [
-   "elo_diff",
-   "side_blue",
-   "champion_set"
+ "champion_role_weights": {
+  "Aatrox|Bot": 0.0027,
+  "Aatrox|Jungle": -0.0208,
+  "Aatrox|Mid": 0.0012,
+  "Aatrox|Top": -0.0203,
+  "Ahri|Mid": 0.057,
+  "Akali|Bot": 0.0028,
+  "Akali|Mid": -0.0161,
+  "Akali|Top": 0.0058,
+  "Alistar|Support": 0.0193,
+  "Ambessa|Jungle": -0.0178,
+  "Ambessa|Mid": -0.0027,
+  "Ambessa|Top": -0.0271,
+  "Amumu|Support": 0.0004,
+  "Anivia|Bot": -0.0019,
+  "Anivia|Mid": -0.0328,
+  "Anivia|Support": -0.0164,
+  "Anivia|Top": -0.0125,
+  "Annie|Mid": 0.0262,
+  "Annie|Support": 0.003,
+  "Annie|Top": 0.0015,
+  "Aphelios|Bot": -0.0158,
+  "Ashe|Bot": 0.1056,
+  "Ashe|Support": 0.0028,
+  "Aurelion Sol|Mid": -0.0023,
+  "Aurora|Mid": -0.054,
+  "Aurora|Top": -0.0189,
+  "Azir|Mid": -0.0641,
+  "Bard|Support": 0.0371,
+  "Bel'Veth|Jungle": -0.0018,
+  "Blitzcrank|Support": 0.0079,
+  "Brand|Jungle": -0.0013,
+  "Brand|Top": -0.0031,
+  "Braum|Support": 0.0159,
+  "Caitlyn|Bot": 0.0166,
+  "Camille|Support": -0.0122,
+  "Camille|Top": 0.0163,
+  "Cassiopeia|Bot": -0.0021,
+  "Cassiopeia|Mid": 0.0655,
+  "Cassiopeia|Top": -0.0036,
+  "Cho'Gath|Jungle": -0.0112,
+  "Cho'Gath|Top": 0.0037,
+  "Corki|Bot": -0.0587,
+  "Corki|Mid": 0.0003,
+  "Corki|Top": -0.0051,
+  "Darius|Jungle": -0.0013,
+  "Diana|Jungle": -0.0022,
+  "Diana|Mid": 0.0001,
+  "Dr. Mundo|Bot": -0.0046,
+  "Dr. Mundo|Jungle": -0.003,
+  "Dr. Mundo|Top": -0.0059,
+  "Draven|Bot": 0.0019,
+  "Ekko|Mid": -0.0066,
+  "Elise|Support": 0.0006,
+  "Ezreal|Bot": 0.0135,
+  "Fiora|Top": -0.0063,
+  "Fizz|Mid": -0.0018,
+  "Galio|Bot": -0.0018,
+  "Galio|Mid": 0.0019,
+  "Galio|Support": -0.0029,
+  "Galio|Top": 0.0,
+  "Gangplank|Top": -0.0065,
+  "Garen|Top": 0.0034,
+  "Gnar|Jungle": -0.0028,
+  "Gnar|Mid": -0.0018,
+  "Gnar|Top": 0.04,
+  "Gragas|Jungle": -0.0025,
+  "Gragas|Mid": -0.0008,
+  "Gragas|Support": -0.002,
+  "Gragas|Top": 0.0093,
+  "Graves|Jungle": -0.0056,
+  "Gwen|Jungle": -0.0028,
+  "Gwen|Top": 0.0114,
+  "Hecarim|Jungle": -0.0054,
+  "Heimerdinger|Top": -0.0038,
+  "Hwei|Bot": 0.0014,
+  "Hwei|Mid": 0.004,
+  "Illaoi|Top": 0.0039,
+  "Irelia|Mid": -0.0048,
+  "Irelia|Top": 0.01,
+  "Ivern|Jungle": 0.0021,
+  "Janna|Support": -0.0039,
+  "Jarvan IV|Jungle": 0.0355,
+  "Jarvan IV|Support": 0.0023,
+  "Jax|Jungle": 0.0038,
+  "Jax|Top": 0.0192,
+  "Jayce|Bot": 0.0013,
+  "Jayce|Jungle": -0.0223,
+  "Jayce|Mid": 0.0028,
+  "Jayce|Top": -0.0743,
+  "Jhin|Bot": -0.057,
+  "Jinx|Bot": -0.0052,
+  "K'Sante|Mid": 0.0038,
+  "K'Sante|Top": -0.0602,
+  "Kai'Sa|Bot": 0.0033,
+  "Kai'Sa|Jungle": -0.0042,
+  "Kai'Sa|Top": -0.0024,
+  "Kalista|Bot": 0.0001,
+  "Karma|Support": -0.0232,
+  "Kayn|Jungle": 0.0022,
+  "Kennen|Top": -0.0,
+  "Kha'Zix|Jungle": 0.0046,
+  "Kindred|Jungle": -0.0002,
+  "Kled|Top": 0.0233,
+  "Kog'Maw|Bot": 0.0029,
+  "Kog'Maw|Mid": -0.0026,
+  "LeBlanc|Mid": 0.0005,
+  "Lee Sin|Bot": -0.0029,
+  "Lee Sin|Jungle": 0.0491,
+  "Lee Sin|Top": -0.0006,
+  "Leona|Support": 0.0322,
+  "Lillia|Jungle": 0.0023,
+  "Lissandra|Mid": 0.0044,
+  "Lissandra|Support": 0.0019,
+  "Lissandra|Top": -0.0017,
+  "Locke|Bot": 0.0062,
+  "Locke|Mid": -0.007,
+  "Lucian|Bot": -0.0338,
+  "Lulu|Support": -0.0255,
+  "Lux|Support": 0.0292,
+  "Malphite|Jungle": 0.0089,
+  "Malphite|Mid": -0.0028,
+  "Malphite|Top": 0.0105,
+  "Malzahar|Mid": -0.003,
+  "Maokai|Jungle": 0.0085,
+  "Maokai|Support": 0.0029,
+  "Mel|Bot": -0.0233,
+  "Mel|Mid": -0.0275,
+  "Mel|Support": 0.0006,
+  "Milio|Support": -0.022,
+  "Miss Fortune|Bot": 0.001,
+  "Mordekaiser|Top": -0.0121,
+  "Morgana|Support": -0.0024,
+  "Naafiri|Bot": 0.0023,
+  "Naafiri|Jungle": -0.0137,
+  "Naafiri|Top": 0.0043,
+  "Nami|Support": 0.0125,
+  "Nasus|Jungle": 0.0069,
+  "Nasus|Top": 0.0057,
+  "Nautilus|Jungle": -0.003,
+  "Nautilus|Support": -0.0902,
+  "Neeko|Mid": 0.0023,
+  "Neeko|Support": 0.0215,
+  "Nidalee|Jungle": 0.0128,
+  "Nidalee|Support": 0.0025,
+  "Nidalee|Top": 0.0106,
+  "Nocturne|Jungle": -0.0157,
+  "Olaf|Jungle": -0.0032,
+  "Olaf|Top": 0.0282,
+  "Orianna|Bot": -0.0001,
+  "Orianna|Mid": 0.055,
+  "Ornn|Jungle": 0.0022,
+  "Ornn|Top": 0.0417,
+  "Pantheon|Jungle": -0.0105,
+  "Pantheon|Support": -0.0092,
+  "Poppy|Jungle": 0.0042,
+  "Poppy|Support": 0.0224,
+  "Poppy|Top": -0.0039,
+  "Pyke|Support": -0.0035,
+  "Qiyana|Jungle": 0.0137,
+  "Quinn|Top": 0.0019,
+  "Rakan|Support": 0.0474,
+  "Rammus|Jungle": -0.0026,
+  "Rammus|Support": -0.0029,
+  "Rek'Sai|Jungle": 0.0023,
+  "Rek'Sai|Top": 0.0071,
+  "Rell|Support": -0.0499,
+  "Renata Glasc|Support": -0.0169,
+  "Renekton|Mid": -0.0024,
+  "Renekton|Top": -0.0421,
+  "Riven|Top": -0.0019,
+  "Rumble|Jungle": 0.003,
+  "Rumble|Mid": -0.004,
+  "Rumble|Support": -0.0048,
+  "Rumble|Top": 0.0544,
+  "Ryze|Mid": -0.0063,
+  "Ryze|Top": -0.0051,
+  "Samira|Bot": 0.005,
+  "Sejuani|Jungle": -0.0227,
+  "Sejuani|Top": 0.0017,
+  "Senna|Bot": 0.0024,
+  "Senna|Support": 0.0013,
+  "Seraphine|Bot": -0.0015,
+  "Seraphine|Support": 0.0393,
+  "Sett|Mid": -0.002,
+  "Sett|Top": 0.0036,
+  "Shen|Jungle": 0.0052,
+  "Shen|Support": 0.0162,
+  "Shen|Top": 0.0032,
+  "Shyvana|Jungle": -0.009,
+  "Shyvana|Top": -0.002,
+  "Sion|Bot": 0.0013,
+  "Sion|Mid": 0.0046,
+  "Sion|Top": -0.0336,
+  "Sivir|Bot": 0.0623,
+  "Skarner|Jungle": 0.0216,
+  "Skarner|Support": 0.0002,
+  "Skarner|Top": 0.0033,
+  "Smolder|Bot": -0.0011,
+  "Smolder|Mid": -0.0037,
+  "Sona|Support": 0.0002,
+  "Soraka|Support": 0.0011,
+  "Swain|Bot": 0.0019,
+  "Swain|Mid": 0.0046,
+  "Swain|Top": 0.0039,
+  "Sylas|Bot": -0.0037,
+  "Sylas|Jungle": -0.0088,
+  "Sylas|Mid": 0.0257,
+  "Sylas|Top": -0.0009,
+  "Syndra|Bot": -0.0214,
+  "Syndra|Mid": -0.008,
+  "Tahm Kench|Support": -0.0111,
+  "Taliyah|Bot": 0.0013,
+  "Taliyah|Mid": -0.0324,
+  "Talon|Jungle": -0.0017,
+  "Taric|Support": -0.0026,
+  "Thresh|Support": -0.0073,
+  "Tristana|Bot": -0.0012,
+  "Tristana|Mid": -0.012,
+  "Tristana|Top": 0.0127,
+  "Trundle|Jungle": 0.0573,
+  "Trundle|Top": 0.0011,
+  "Tryndamere|Top": -0.0009,
+  "Twisted Fate|Mid": 0.0245,
+  "Twisted Fate|Top": 0.0029,
+  "Udyr|Top": -0.0063,
+  "Urgot|Top": 0.002,
+  "Varus|Bot": 0.0185,
+  "Varus|Top": -0.0022,
+  "Vayne|Bot": 0.0013,
+  "Vayne|Mid": 0.0028,
+  "Vayne|Top": 0.0052,
+  "Veigar|Mid": 0.0024,
+  "Vel'Koz|Bot": 0.005,
+  "Vex|Mid": 0.0008,
+  "Viego|Jungle": -0.0141,
+  "Viktor|Bot": 0.0193,
+  "Viktor|Mid": -0.0086,
+  "Vi|Jungle": 0.0453,
+  "Vi|Support": -0.0028,
+  "Vi|Top": -0.0027,
+  "Vladimir|Bot": -0.0006,
+  "Vladimir|Top": -0.0001,
+  "Volibear|Jungle": 0.0047,
+  "Volibear|Top": 0.007,
+  "Warwick|Jungle": 0.0029,
+  "Warwick|Top": 0.0001,
+  "Wukong|Jungle": -0.0636,
+  "Wukong|Top": 0.003,
+  "Xayah|Bot": 0.0414,
+  "Xerath|Bot": -0.0027,
+  "Xerath|Mid": -0.0018,
+  "Xin Zhao|Jungle": -0.0433,
+  "Yasuo|Bot": 0.0011,
+  "Yasuo|Mid": 0.009,
+  "Yasuo|Top": -0.0036,
+  "Yone|Jungle": -0.0028,
+  "Yone|Mid": 0.0175,
+  "Yone|Top": 0.0015,
+  "Yorick|Top": 0.0138,
+  "Yunara|Bot": -0.0273,
+  "Yuumi|Support": -0.0066,
+  "Zaahen|Jungle": 0.0187,
+  "Zaahen|Support": -0.0025,
+  "Zaahen|Top": -0.005,
+  "Zac|Jungle": 0.0034,
+  "Zed|Jungle": -0.0004,
+  "Zed|Mid": 0.0001,
+  "Zeri|Bot": -0.0178,
+  "Zeri|Top": -0.0026,
+  "Ziggs|Bot": -0.0382,
+  "Ziggs|Mid": 0.0015,
+  "Zoe|Mid": -0.0037,
+  "Zyra|Jungle": -0.0011,
+  "Zyra|Mid": -0.003
+ },
+ "champion_role_ci": {
+  "Aatrox|Bot": [
+   -0.1358,
+   0.1412
+  ],
+  "Aatrox|Jungle": [
+   -0.1535,
+   0.1118
+  ],
+  "Aatrox|Mid": [
+   -0.1373,
+   0.1398
+  ],
+  "Aatrox|Top": [
+   -0.1531,
+   0.1126
+  ],
+  "Ahri|Mid": [
+   -0.0624,
+   0.1764
+  ],
+  "Akali|Bot": [
+   -0.1355,
+   0.1411
+  ],
+  "Akali|Mid": [
+   -0.1379,
+   0.1057
+  ],
+  "Akali|Top": [
+   -0.1321,
+   0.1438
+  ],
+  "Alistar|Support": [
+   -0.0981,
+   0.1366
+  ],
+  "Ambessa|Jungle": [
+   -0.1518,
+   0.1162
+  ],
+  "Ambessa|Mid": [
+   -0.1412,
+   0.1357
+  ],
+  "Ambessa|Top": [
+   -0.1391,
+   0.085
+  ],
+  "Amumu|Support": [
+   -0.138,
+   0.1389
+  ],
+  "Anivia|Bot": [
+   -0.1404,
+   0.1366
+  ],
+  "Anivia|Mid": [
+   -0.16,
+   0.0945
+  ],
+  "Anivia|Support": [
+   -0.1528,
+   0.1199
+  ],
+  "Anivia|Top": [
+   -0.1483,
+   0.1232
+  ],
+  "Annie|Mid": [
+   -0.0955,
+   0.1478
+  ],
+  "Annie|Support": [
+   -0.1355,
+   0.1416
+  ],
+  "Annie|Top": [
+   -0.137,
+   0.1401
+  ],
+  "Aphelios|Bot": [
+   -0.1452,
+   0.1136
+  ],
+  "Ashe|Bot": [
+   -0.0149,
+   0.2261
+  ],
+  "Ashe|Support": [
+   -0.1357,
+   0.1413
+  ],
+  "Aurelion Sol|Mid": [
+   -0.1403,
+   0.1357
+  ],
+  "Aurora|Mid": [
+   -0.1745,
+   0.0664
+  ],
+  "Aurora|Top": [
+   -0.1529,
+   0.1152
+  ],
+  "Azir|Mid": [
+   -0.1822,
+   0.0539
+  ],
+  "Bard|Support": [
+   -0.0754,
+   0.1497
+  ],
+  "Bel'Veth|Jungle": [
+   -0.1403,
+   0.1367
+  ],
+  "Blitzcrank|Support": [
+   -0.129,
+   0.1448
+  ],
+  "Brand|Jungle": [
+   -0.1399,
+   0.1372
+  ],
+  "Brand|Top": [
+   -0.1416,
+   0.1354
+  ],
+  "Braum|Support": [
+   -0.1178,
+   0.1495
+  ],
+  "Caitlyn|Bot": [
+   -0.1046,
+   0.1378
+  ],
+  "Camille|Support": [
+   -0.1415,
+   0.1172
+  ],
+  "Camille|Top": [
+   -0.1186,
+   0.1512
+  ],
+  "Cassiopeia|Bot": [
+   -0.1388,
+   0.1346
+  ],
+  "Cassiopeia|Mid": [
+   -0.0564,
+   0.1874
+  ],
+  "Cassiopeia|Top": [
+   -0.1421,
+   0.135
+  ],
+  "Cho'Gath|Jungle": [
+   -0.1483,
+   0.1258
+  ],
+  "Cho'Gath|Top": [
+   -0.1344,
+   0.1418
+  ],
+  "Corki|Bot": [
+   -0.1739,
+   0.0565
+  ],
+  "Corki|Mid": [
+   -0.1381,
+   0.1387
+  ],
+  "Corki|Top": [
+   -0.1436,
+   0.1333
+  ],
+  "Darius|Jungle": [
+   -0.1398,
+   0.1372
+  ],
+  "Diana|Jungle": [
+   -0.1407,
+   0.1363
+  ],
+  "Diana|Mid": [
+   -0.1381,
+   0.1384
+  ],
+  "Dr. Mundo|Bot": [
+   -0.1432,
+   0.134
+  ],
+  "Dr. Mundo|Jungle": [
+   -0.1353,
+   0.1292
+  ],
+  "Dr. Mundo|Top": [
+   -0.1426,
+   0.1309
+  ],
+  "Draven|Bot": [
+   -0.1357,
+   0.1394
+  ],
+  "Ekko|Mid": [
+   -0.1448,
+   0.1316
+  ],
+  "Elise|Support": [
+   -0.1356,
+   0.1368
+  ],
+  "Ezreal|Bot": [
+   -0.0942,
+   0.1213
+  ],
+  "Fiora|Top": [
+   -0.1447,
+   0.132
+  ],
+  "Fizz|Mid": [
+   -0.1403,
+   0.1368
+  ],
+  "Galio|Bot": [
+   -0.1403,
+   0.1368
+  ],
+  "Galio|Mid": [
+   -0.1227,
+   0.1265
+  ],
+  "Galio|Support": [
+   -0.1414,
+   0.1356
+  ],
+  "Galio|Top": [
+   -0.1357,
+   0.1358
+  ],
+  "Gangplank|Top": [
+   -0.1447,
+   0.1316
+  ],
+  "Garen|Top": [
+   -0.1351,
+   0.1419
+  ],
+  "Gnar|Jungle": [
+   -0.1413,
+   0.1357
+  ],
+  "Gnar|Mid": [
+   -0.1403,
+   0.1367
+  ],
+  "Gnar|Top": [
+   -0.0718,
+   0.1518
+  ],
+  "Gragas|Jungle": [
+   -0.1411,
+   0.136
+  ],
+  "Gragas|Mid": [
+   -0.1392,
+   0.1376
+  ],
+  "Gragas|Support": [
+   -0.1405,
+   0.1365
+  ],
+  "Gragas|Top": [
+   -0.1274,
+   0.1459
+  ],
+  "Graves|Jungle": [
+   -0.1439,
+   0.1326
+  ],
+  "Gwen|Jungle": [
+   -0.1413,
+   0.1358
+  ],
+  "Gwen|Top": [
+   -0.1189,
+   0.1416
+  ],
+  "Hecarim|Jungle": [
+   -0.1438,
+   0.1331
+  ],
+  "Heimerdinger|Top": [
+   -0.1423,
+   0.1348
+  ],
+  "Hwei|Bot": [
+   -0.137,
+   0.1398
+  ],
+  "Hwei|Mid": [
+   -0.1312,
+   0.1392
+  ],
+  "Illaoi|Top": [
+   -0.1345,
+   0.1424
+  ],
+  "Irelia|Mid": [
+   -0.1432,
+   0.1335
+  ],
+  "Irelia|Top": [
+   -0.128,
+   0.1481
+  ],
+  "Ivern|Jungle": [
+   -0.1362,
+   0.1405
+  ],
+  "Janna|Support": [
+   -0.1423,
+   0.1346
+  ],
+  "Jarvan IV|Jungle": [
+   -0.0708,
+   0.1418
+  ],
+  "Jarvan IV|Support": [
+   -0.1362,
+   0.1408
+  ],
+  "Jax|Jungle": [
+   -0.1341,
+   0.1418
+  ],
+  "Jax|Top": [
+   -0.1092,
+   0.1475
+  ],
+  "Jayce|Bot": [
+   -0.1372,
+   0.1399
+  ],
+  "Jayce|Jungle": [
+   -0.1557,
+   0.1111
+  ],
+  "Jayce|Mid": [
+   -0.1349,
+   0.1406
+  ],
+  "Jayce|Top": [
+   -0.1931,
+   0.0446
+  ],
+  "Jhin|Bot": [
+   -0.1711,
+   0.0571
+  ],
+  "Jinx|Bot": [
+   -0.1419,
+   0.1315
+  ],
+  "K'Sante|Mid": [
+   -0.1346,
+   0.1423
+  ],
+  "K'Sante|Top": [
+   -0.1719,
+   0.0515
+  ],
+  "Kai'Sa|Bot": [
+   -0.1217,
+   0.1284
+  ],
+  "Kai'Sa|Jungle": [
+   -0.1427,
+   0.1342
+  ],
+  "Kai'Sa|Top": [
+   -0.1408,
+   0.1359
+  ],
+  "Kalista|Bot": [
+   -0.1299,
+   0.1301
+  ],
+  "Karma|Support": [
+   -0.1406,
+   0.0941
+  ],
+  "Kayn|Jungle": [
+   -0.1363,
+   0.1407
+  ],
+  "Kennen|Top": [
+   -0.1345,
+   0.1344
+  ],
+  "Kha'Zix|Jungle": [
+   -0.1325,
+   0.1418
+  ],
+  "Kindred|Jungle": [
+   -0.1383,
+   0.1379
+  ],
+  "Kled|Top": [
+   -0.1127,
+   0.1594
+  ],
+  "Kog'Maw|Bot": [
+   -0.1345,
+   0.1402
+  ],
+  "Kog'Maw|Mid": [
+   -0.1411,
+   0.1359
+  ],
+  "LeBlanc|Mid": [
+   -0.1316,
+   0.1325
+  ],
+  "Lee Sin|Bot": [
+   -0.1414,
+   0.1356
+  ],
+  "Lee Sin|Jungle": [
+   -0.0683,
+   0.1666
+  ],
+  "Lee Sin|Top": [
+   -0.139,
+   0.1379
+  ],
+  "Leona|Support": [
+   -0.0939,
+   0.1582
+  ],
+  "Lillia|Jungle": [
+   -0.1362,
+   0.1408
+  ],
+  "Lissandra|Mid": [
+   -0.1315,
+   0.1404
+  ],
+  "Lissandra|Support": [
+   -0.1366,
+   0.1404
+  ],
+  "Lissandra|Top": [
+   -0.1402,
+   0.1368
+  ],
+  "Locke|Bot": [
+   -0.132,
+   0.1444
+  ],
+  "Locke|Mid": [
+   -0.1382,
+   0.1242
+  ],
+  "Lucian|Bot": [
+   -0.1527,
+   0.0852
+  ],
+  "Lulu|Support": [
+   -0.1417,
+   0.0907
+  ],
+  "Lux|Support": [
+   -0.1066,
+   0.1651
+  ],
+  "Malphite|Jungle": [
+   -0.1261,
+   0.1438
+  ],
+  "Malphite|Mid": [
+   -0.1413,
+   0.1357
+  ],
+  "Malphite|Top": [
+   -0.1269,
+   0.1478
+  ],
+  "Malzahar|Mid": [
+   -0.1412,
+   0.1351
+  ],
+  "Maokai|Jungle": [
+   -0.1248,
+   0.1419
+  ],
+  "Maokai|Support": [
+   -0.1355,
+   0.1412
+  ],
+  "Mel|Bot": [
+   -0.1584,
+   0.1119
+  ],
+  "Mel|Mid": [
+   -0.1616,
+   0.1066
+  ],
+  "Mel|Support": [
+   -0.1378,
+   0.139
+  ],
+  "Milio|Support": [
+   -0.1448,
+   0.1007
+  ],
+  "Miss Fortune|Bot": [
+   -0.1267,
+   0.1287
+  ],
+  "Mordekaiser|Top": [
+   -0.1502,
+   0.1259
+  ],
+  "Morgana|Support": [
+   -0.1408,
+   0.1359
+  ],
+  "Naafiri|Bot": [
+   -0.1361,
+   0.1408
+  ],
+  "Naafiri|Jungle": [
+   -0.1337,
+   0.1062
+  ],
+  "Naafiri|Top": [
+   -0.1339,
+   0.1426
+  ],
+  "Nami|Support": [
+   -0.1099,
+   0.1348
+  ],
+  "Nasus|Jungle": [
+   -0.1313,
+   0.1452
+  ],
+  "Nasus|Top": [
+   -0.1323,
+   0.1436
+  ],
+  "Nautilus|Jungle": [
+   -0.1414,
+   0.1353
+  ],
+  "Nautilus|Support": [
+   -0.2046,
+   0.0243
+  ],
+  "Neeko|Mid": [
+   -0.1362,
+   0.1408
+  ],
+  "Neeko|Support": [
+   -0.0982,
+   0.1412
+  ],
+  "Nidalee|Jungle": [
+   -0.1245,
+   0.1501
+  ],
+  "Nidalee|Support": [
+   -0.136,
+   0.141
+  ],
+  "Nidalee|Top": [
+   -0.1273,
+   0.1485
+  ],
+  "Nocturne|Jungle": [
+   -0.133,
+   0.1017
+  ],
+  "Olaf|Jungle": [
+   -0.1399,
+   0.1336
+  ],
+  "Olaf|Top": [
+   -0.0976,
+   0.1541
+  ],
+  "Orianna|Bot": [
+   -0.1386,
+   0.1384
+  ],
+  "Orianna|Mid": [
+   -0.0587,
+   0.1686
+  ],
+  "Ornn|Jungle": [
+   -0.1364,
+   0.1407
+  ],
+  "Ornn|Top": [
+   -0.0897,
+   0.1731
+  ],
+  "Pantheon|Jungle": [
+   -0.1212,
+   0.1003
+  ],
+  "Pantheon|Support": [
+   -0.1469,
+   0.1286
+  ],
+  "Poppy|Jungle": [
+   -0.1292,
+   0.1376
+  ],
+  "Poppy|Support": [
+   -0.1123,
+   0.157
+  ],
+  "Poppy|Top": [
+   -0.1414,
+   0.1337
+  ],
+  "Pyke|Support": [
+   -0.1386,
+   0.1317
+  ],
+  "Qiyana|Jungle": [
+   -0.1141,
+   0.1414
+  ],
+  "Quinn|Top": [
+   -0.1366,
+   0.1404
+  ],
+  "Rakan|Support": [
+   -0.0747,
+   0.1695
+  ],
+  "Rammus|Jungle": [
+   -0.1411,
+   0.136
+  ],
+  "Rammus|Support": [
+   -0.1414,
+   0.1356
+  ],
+  "Rek'Sai|Jungle": [
+   -0.1362,
+   0.1408
+  ],
+  "Rek'Sai|Top": [
+   -0.1271,
+   0.1413
+  ],
+  "Rell|Support": [
+   -0.1742,
+   0.0745
+  ],
+  "Renata Glasc|Support": [
+   -0.1465,
+   0.1127
+  ],
+  "Renekton|Mid": [
+   -0.1409,
+   0.1362
+  ],
+  "Renekton|Top": [
+   -0.1573,
+   0.0731
+  ],
+  "Riven|Top": [
+   -0.1404,
+   0.1366
+  ],
+  "Rumble|Jungle": [
+   -0.1355,
+   0.1415
+  ],
+  "Rumble|Mid": [
+   -0.1421,
+   0.1342
+  ],
+  "Rumble|Support": [
+   -0.1432,
+   0.1337
+  ],
+  "Rumble|Top": [
+   -0.0535,
+   0.1624
+  ],
+  "Ryze|Mid": [
+   -0.112,
+   0.0993
+  ],
+  "Ryze|Top": [
+   -0.1434,
+   0.1331
+  ],
+  "Samira|Bot": [
+   -0.1334,
+   0.1435
+  ],
+  "Sejuani|Jungle": [
+   -0.1574,
+   0.112
+  ],
+  "Sejuani|Top": [
+   -0.1368,
+   0.1402
+  ],
+  "Senna|Bot": [
+   -0.1333,
+   0.1382
+  ],
+  "Senna|Support": [
+   -0.137,
+   0.1396
+  ],
+  "Seraphine|Bot": [
+   -0.1394,
+   0.1364
+  ],
+  "Seraphine|Support": [
+   -0.0795,
+   0.1582
+  ],
+  "Sett|Mid": [
+   -0.1405,
+   0.1365
+  ],
+  "Sett|Top": [
+   -0.1349,
+   0.142
+  ],
+  "Shen|Jungle": [
+   -0.1331,
+   0.1435
+  ],
+  "Shen|Support": [
+   -0.1106,
+   0.1429
+  ],
+  "Shen|Top": [
+   -0.1329,
+   0.1393
+  ],
+  "Shyvana|Jungle": [
+   -0.1462,
+   0.1282
+  ],
+  "Shyvana|Top": [
+   -0.1404,
+   0.1364
+  ],
+  "Sion|Bot": [
+   -0.137,
+   0.1396
+  ],
+  "Sion|Mid": [
+   -0.1337,
+   0.1428
+  ],
+  "Sion|Top": [
+   -0.151,
+   0.0838
+  ],
+  "Sivir|Bot": [
+   -0.0596,
+   0.1842
+  ],
+  "Skarner|Jungle": [
+   -0.1043,
+   0.1474
+  ],
+  "Skarner|Support": [
+   -0.138,
+   0.1383
+  ],
+  "Skarner|Top": [
+   -0.1352,
+   0.1418
+  ],
+  "Smolder|Bot": [
+   -0.1391,
+   0.1369
+  ],
+  "Smolder|Mid": [
+   -0.1418,
+   0.1344
+  ],
+  "Sona|Support": [
+   -0.1382,
+   0.1386
+  ],
+  "Soraka|Support": [
+   -0.1372,
+   0.1393
+  ],
+  "Swain|Bot": [
+   -0.1365,
+   0.1404
+  ],
+  "Swain|Mid": [
+   -0.1333,
+   0.1425
+  ],
+  "Swain|Top": [
+   -0.1344,
+   0.1422
+  ],
+  "Sylas|Bot": [
+   -0.1421,
+   0.1347
+  ],
+  "Sylas|Jungle": [
+   -0.1468,
+   0.1292
+  ],
+  "Sylas|Mid": [
+   -0.1038,
+   0.1552
+  ],
+  "Sylas|Top": [
+   -0.1388,
+   0.1371
+  ],
+  "Syndra|Bot": [
+   -0.1578,
+   0.115
+  ],
+  "Syndra|Mid": [
+   -0.1292,
+   0.1133
+  ],
+  "Tahm Kench|Support": [
+   -0.1489,
+   0.1268
+  ],
+  "Taliyah|Bot": [
+   -0.1358,
+   0.1384
+  ],
+  "Taliyah|Mid": [
+   -0.1541,
+   0.0893
+  ],
+  "Talon|Jungle": [
+   -0.1402,
+   0.1368
+  ],
+  "Taric|Support": [
+   -0.1409,
+   0.1357
+  ],
+  "Thresh|Support": [
+   -0.1409,
+   0.1263
+  ],
+  "Tristana|Bot": [
+   -0.1381,
+   0.1357
+  ],
+  "Tristana|Mid": [
+   -0.1494,
+   0.1254
+  ],
+  "Tristana|Top": [
+   -0.1244,
+   0.1499
+  ],
+  "Trundle|Jungle": [
+   -0.0686,
+   0.1832
+  ],
+  "Trundle|Top": [
+   -0.1368,
+   0.1389
+  ],
+  "Tryndamere|Top": [
+   -0.1393,
+   0.1375
+  ],
+  "Twisted Fate|Mid": [
+   -0.1066,
+   0.1557
+  ],
+  "Twisted Fate|Top": [
+   -0.1337,
+   0.1395
+  ],
+  "Udyr|Top": [
+   -0.1444,
+   0.1317
+  ],
+  "Urgot|Top": [
+   -0.1362,
+   0.1403
+  ],
+  "Varus|Bot": [
+   -0.1018,
+   0.1387
+  ],
+  "Varus|Top": [
+   -0.1361,
+   0.1317
+  ],
+  "Vayne|Bot": [
+   -0.137,
+   0.1396
+  ],
+  "Vayne|Mid": [
+   -0.1357,
+   0.1413
+  ],
+  "Vayne|Top": [
+   -0.1273,
+   0.1377
+  ],
+  "Veigar|Mid": [
+   -0.1361,
+   0.1409
+  ],
+  "Vel'Koz|Bot": [
+   -0.1334,
+   0.1435
+  ],
+  "Vex|Mid": [
+   -0.1373,
+   0.1389
+  ],
+  "Viego|Jungle": [
+   -0.1517,
+   0.1234
+  ],
+  "Viktor|Bot": [
+   -0.1161,
+   0.1548
+  ],
+  "Viktor|Mid": [
+   -0.1298,
+   0.1126
+  ],
+  "Vi|Jungle": [
+   -0.0664,
+   0.1569
+  ],
+  "Vi|Support": [
+   -0.1413,
+   0.1357
+  ],
+  "Vi|Top": [
+   -0.1413,
+   0.1358
+  ],
+  "Vladimir|Bot": [
+   -0.1389,
+   0.1376
+  ],
+  "Vladimir|Top": [
+   -0.1385,
+   0.1383
+  ],
+  "Volibear|Jungle": [
+   -0.1337,
+   0.1431
+  ],
+  "Volibear|Top": [
+   -0.1301,
+   0.1442
+  ],
+  "Warwick|Jungle": [
+   -0.1356,
+   0.1414
+  ],
+  "Warwick|Top": [
+   -0.1383,
+   0.1386
+  ],
+  "Wukong|Jungle": [
+   -0.1802,
+   0.053
+  ],
+  "Wukong|Top": [
+   -0.1355,
+   0.1415
+  ],
+  "Xayah|Bot": [
+   -0.0882,
+   0.1711
+  ],
+  "Xerath|Bot": [
+   -0.1403,
+   0.1348
+  ],
+  "Xerath|Mid": [
+   -0.1402,
+   0.1365
+  ],
+  "Xin Zhao|Jungle": [
+   -0.1528,
+   0.0663
+  ],
+  "Yasuo|Bot": [
+   -0.1373,
+   0.1395
+  ],
+  "Yasuo|Mid": [
+   -0.1293,
+   0.1474
+  ],
+  "Yasuo|Top": [
+   -0.1416,
+   0.1345
+  ],
+  "Yone|Jungle": [
+   -0.1413,
+   0.1357
+  ],
+  "Yone|Mid": [
+   -0.1119,
+   0.1469
+  ],
+  "Yone|Top": [
+   -0.137,
+   0.1399
+  ],
+  "Yorick|Top": [
+   -0.1125,
+   0.1401
+  ],
+  "Yunara|Bot": [
+   -0.1396,
+   0.0849
+  ],
+  "Yuumi|Support": [
+   -0.1421,
+   0.1289
+  ],
+  "Zaahen|Jungle": [
+   -0.1166,
+   0.154
+  ],
+  "Zaahen|Support": [
+   -0.141,
+   0.136
+  ],
+  "Zaahen|Top": [
+   -0.1352,
+   0.1252
+  ],
+  "Zac|Jungle": [
+   -0.1349,
+   0.1418
+  ],
+  "Zed|Jungle": [
+   -0.1388,
+   0.138
+  ],
+  "Zed|Mid": [
+   -0.1383,
+   0.1386
+  ],
+  "Zeri|Bot": [
+   -0.1527,
+   0.1171
+  ],
+  "Zeri|Top": [
+   -0.1411,
+   0.1359
+  ],
+  "Ziggs|Bot": [
+   -0.1663,
+   0.09
+  ],
+  "Ziggs|Mid": [
+   -0.136,
+   0.139
+  ],
+  "Zoe|Mid": [
+   -0.139,
+   0.1316
+  ],
+  "Zyra|Jungle": [
+   -0.1394,
+   0.1373
+  ],
+  "Zyra|Mid": [
+   -0.1415,
+   0.1354
   ]
  },
+ "champion_weights_note": "logit shift when the champion is picked by team1 in that role; sign flips for team2",
+ "fit": {
+  "games": 2466,
+  "lambda": 200.0,
+  "features": [
+   "elo_diff_point_in_time",
+   "blue_slot",
+   "champion_role"
+  ],
+  "champion_role_columns": 274
+ },
  "metrics": {
-  "validation": {
-   "window": "2026-06-01 .. 2026-09-01",
-   "n": 790,
-   "auc": 0.7386,
-   "logloss": 0.5902,
-   "elo_only_auc": 0.7217,
-   "elo_only_logloss": 0.6025
+  "evaluation": "rolling-origin, 5 blocks; every game scored once by a model trained only on games played before its block",
+  "n_oos": 1390,
+  "draft": {
+   "auc": 0.6562,
+   "logloss": 0.6583,
+   "brier": 0.2315,
+   "ece": 0.0539,
+   "accuracy": 0.6324,
+   "brier_skill_vs_climatology": 0.0567
   },
-  "holdout": {
-   "window": "2026-09-01 .. end",
-   "n": 228,
-   "auc": 0.7663,
-   "logloss": 0.5893,
-   "brier": 0.202,
-   "accuracy": 0.6842,
-   "elo_only_auc": 0.7729,
-   "elo_only_logloss": 0.5861,
-   "calibration": [
-    {
-     "bin": "0.30-0.40",
-     "n": 30,
-     "predicted": 0.353,
-     "actual": 0.167
-    },
-    {
-     "bin": "0.40-0.45",
-     "n": 21,
-     "predicted": 0.433,
-     "actual": 0.381
-    },
-    {
-     "bin": "0.45-0.50",
-     "n": 16,
-     "predicted": 0.478,
-     "actual": 0.5
-    },
-    {
-     "bin": "0.50-0.55",
-     "n": 20,
-     "predicted": 0.526,
-     "actual": 0.5
-    },
-    {
-     "bin": "0.55-0.60",
-     "n": 21,
-     "predicted": 0.575,
-     "actual": 0.381
-    },
-    {
-     "bin": "0.60-0.70",
-     "n": 38,
-     "predicted": 0.654,
-     "actual": 0.658
-    }
-   ]
-  }
+  "elo_only": {
+   "auc": 0.6548,
+   "logloss": 0.6574,
+   "brier": 0.2312,
+   "ece": 0.0458,
+   "accuracy": 0.618
+  },
+  "paired_logloss_elo_minus_draft": {
+   "mean": -0.00093,
+   "ci95": [
+    -0.00542,
+    0.00357
+   ],
+   "p_two_sided": 0.6495,
+   "n_boot": 4000,
+   "clusters": 542
+  },
+  "paired_brier_elo_minus_draft": {
+   "mean": -0.00031,
+   "ci95": [
+    -0.00225,
+    0.00164
+   ],
+   "p_two_sided": 0.729,
+   "n_boot": 4000,
+   "clusters": 542
+  },
+  "draft_edge_oos": {
+   "coef": 0.7994,
+   "se": 0.3236,
+   "ci95": [
+    0.1651,
+    1.4336
+   ],
+   "note": "out-of-sample draft edge, no other regressor"
+  },
+  "brier_decomposition": {
+   "reliability": 0.0046,
+   "resolution": 0.0185,
+   "uncertainty": 0.2454,
+   "brier": 0.2315,
+   "base_rate": 0.5676
+  },
+  "calibration": [
+   {
+    "bin": "0.0-0.1",
+    "n": 5,
+    "predicted": 0.0719,
+    "actual": 0.4
+   },
+   {
+    "bin": "0.1-0.2",
+    "n": 54,
+    "predicted": 0.1659,
+    "actual": 0.2778
+   },
+   {
+    "bin": "0.2-0.3",
+    "n": 87,
+    "predicted": 0.2499,
+    "actual": 0.4138
+   },
+   {
+    "bin": "0.3-0.4",
+    "n": 174,
+    "predicted": 0.3544,
+    "actual": 0.3736
+   },
+   {
+    "bin": "0.4-0.5",
+    "n": 246,
+    "predicted": 0.4509,
+    "actual": 0.4878
+   },
+   {
+    "bin": "0.5-0.6",
+    "n": 294,
+    "predicted": 0.5496,
+    "actual": 0.5986
+   },
+   {
+    "bin": "0.6-0.7",
+    "n": 245,
+    "predicted": 0.6458,
+    "actual": 0.6898
+   },
+   {
+    "bin": "0.7-0.8",
+    "n": 194,
+    "predicted": 0.7441,
+    "actual": 0.7165
+   },
+   {
+    "bin": "0.8-0.9",
+    "n": 86,
+    "predicted": 0.8416,
+    "actual": 0.7326
+   },
+   {
+    "bin": "0.9-1.0",
+    "n": 5,
+    "predicted": 0.9333,
+    "actual": 0.8
+   }
+  ],
+  "folds": [
+   {
+    "fold": "2026-05-01..2026-06-12",
+    "n_train": 1076,
+    "n_test": 404,
+    "lambda": 100.0,
+    "auc_draft": 0.6897,
+    "auc_elo": 0.6872,
+    "logloss_draft": 0.6466,
+    "logloss_elo": 0.6439,
+    "brier_draft": 0.225,
+    "brier_elo": 0.2243,
+    "accuracy_draft": 0.6733,
+    "blue_weight": 0.0321
+   },
+   {
+    "fold": "2026-06-12..2026-07-24",
+    "n_train": 1480,
+    "n_test": 118,
+    "lambda": 200.0,
+    "auc_draft": 0.6806,
+    "auc_elo": 0.6552,
+    "logloss_draft": 0.658,
+    "logloss_elo": 0.6654,
+    "brier_draft": 0.2274,
+    "brier_elo": 0.2305,
+    "accuracy_draft": 0.6271,
+    "blue_weight": 0.0299
+   },
+   {
+    "fold": "2026-07-24..2026-09-04",
+    "n_train": 1598,
+    "n_test": 657,
+    "lambda": 100.0,
+    "auc_draft": 0.644,
+    "auc_elo": 0.6429,
+    "logloss_draft": 0.6605,
+    "logloss_elo": 0.6591,
+    "brier_draft": 0.2333,
+    "brier_elo": 0.2326,
+    "accuracy_draft": 0.6256,
+    "blue_weight": 0.0531
+   },
+   {
+    "fold": "2026-09-04..2026-10-16",
+    "n_train": 2255,
+    "n_test": 131,
+    "lambda": 200.0,
+    "auc_draft": 0.6057,
+    "auc_elo": 0.5976,
+    "logloss_draft": 0.6745,
+    "logloss_elo": 0.6767,
+    "brier_draft": 0.2417,
+    "brier_elo": 0.2429,
+    "accuracy_draft": 0.5496,
+    "blue_weight": 0.1547
+   },
+   {
+    "fold": "2026-10-16..2026-12-31",
+    "n_train": 2386,
+    "n_test": 80,
+    "lambda": 300.0,
+    "auc_draft": 0.6136,
+    "auc_elo": 0.6092,
+    "logloss_draft": 0.6731,
+    "logloss_elo": 0.6674,
+    "brier_draft": 0.2393,
+    "brier_elo": 0.2367,
+    "accuracy_draft": 0.625,
+    "blue_weight": 0.1406
+   }
+  ]
+ },
+ "leakage_audit": {
+  "end_of_season_ratings": {
+   "auc": 0.6986,
+   "logloss": 0.6262,
+   "brier": 0.218
+  },
+  "point_in_time_ratings": {
+   "auc": 0.6562,
+   "logloss": 0.6583,
+   "brier": 0.2315
+  },
+  "note": "identical design, folds and penalty; only the rating source changes — the end-of-season table is what the first build used"
+ },
+ "draft_effect": {
+  "edge_logit_percentiles": {
+   "p5": -0.229,
+   "p25": -0.09,
+   "p50": -0.0,
+   "p75": 0.092,
+   "p95": 0.223
+  },
+  "pp_at_even_5_95": [
+   -5.7,
+   5.55
+  ],
+  "sd_pp_at_even": 3.39,
+  "note": "draft edge = sum of champion-role weights on your side minus theirs"
  }
 }

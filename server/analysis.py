@@ -24,6 +24,9 @@ class DraftData:
         self.champions = self.champ_doc["champions"]
         self.champ_by_name = {c["champion"]: c for c in self.champions}
         self.model = json.load(open(os.path.join(art_dir, "model.json"), encoding="utf-8"))
+        science_path = os.path.join(art_dir, "science.json")
+        self.science = (json.load(open(science_path, encoding="utf-8"))
+                        if os.path.isfile(science_path) else {})
         self.db_path = db_path
         self._lower = {name.lower(): name for name in self.teams}
 
@@ -289,6 +292,9 @@ class DraftData:
         m = self.model
         blue, red = (ours, opp) if our_side == "blue" else (opp, ours)
         elo_diff = (blue["elo"] - red["elo"]) / 400.0
+        # the blue-slot advantage is fitted as b0 in v2; older files kept it in
+        # intercept + side_weight, so accept both layouts
+        blue_adv = m.get("blue_advantage", m.get("intercept", 0.0) + m.get("side_weight", 0.0))
         weights = m["champion_weights"]
         blue_picks, red_picks = (our_picks, opp_picks) if our_side == "blue" else (opp_picks, our_picks)
         detail = []
@@ -301,7 +307,7 @@ class DraftData:
             w = weights.get(c, 0.0)
             champ_sum -= w
             detail.append({"champion": c, "side": "opp" if blue is ours else our_side, "value": -w})
-        z_prior = m["intercept"] + m["elo_weight"] * elo_diff + m["side_weight"]
+        z_prior = m["elo_weight"] * elo_diff + blue_adv
         z_full = z_prior + champ_sum
         p_blue = 1 / (1 + math.exp(-z_full))
         p_blue_prior = 1 / (1 + math.exp(-z_prior))
