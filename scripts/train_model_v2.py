@@ -509,7 +509,7 @@ def main() -> int:
                       if os.path.isfile(os.path.join(ART, "ablations_v2.json")) else {}),
         "figures": ["f1_data_coverage.png", "f2_blue_side.png", "f3_model_compare.png",
                     "f4_calibration.png", "f5_folds.png", "f6_champion_values.png",
-                    "f7_draft_edge.png", "f8_fearless_pool.png"],
+                    "f7_draft_edge.png", "f8_fearless_pool.png", "f9_leakage.png"],
     }
     json.dump(science, open(os.path.join(ART, "science.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
